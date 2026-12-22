@@ -48,6 +48,11 @@ export async function handleRequest(request: NextRequest): Promise<NextResponse>
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/auth/callback") ||
+    pathname.startsWith("/icons/") ||
+    pathname.startsWith("/.well-known/") ||
+    pathname === "/manifest.webmanifest" ||
+    pathname === "/sw.js" ||
+    pathname === "/offline.html" ||
     pathname === "/favicon.ico" ||
     /\.[a-zA-Z0-9]+$/.test(pathname)
   ) {
