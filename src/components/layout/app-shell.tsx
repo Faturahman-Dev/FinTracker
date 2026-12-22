@@ -1,0 +1,559 @@
+"use client";
+
+import React, { useState, useTransition } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ArrowLeftRight,
+  BarChart3,
+  Check,
+  ChevronDown,
+  FolderKanban,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  PiggyBank,
+  Plus,
+  Settings,
+  Tags,
+  Wallet,
+  X,
+} from "lucide-react";
+import { toast } from "sonner";
+import { logoutAction } from "@/actions/auth";
+import { createWorkspaceAction, switchWorkspaceAction } from "@/actions/workspace";
+import {
+  Button,
+  FieldError,
+  FieldLabel,
+  Input,
+  Modal,
+  Select,
+} from "@/components/ui/primitives";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { cn } from "@/lib/utils";
+import type {
+  CurrencyCode,
+  Locale,
+  WorkspaceType,
+  WorkspaceWithRole,
+} from "@/types/database";
+
+interface AppShellProps {
+  locale: Locale;
+  userEmail: string;
+  userFullName: string;
+  workspaces: WorkspaceWithRole[];
+  activeWorkspace: WorkspaceWithRole;
+  children: React.ReactNode;
+}
+
+const TIMEZONE_OPTIONS = [
+  "Asia/Jakarta",
+  "Asia/Makassar",
+  "Asia/Jayapura",
+  "Asia/Singapore",
+  "UTC",
+];
+
+export function AppShell({
+  locale,
+  userEmail,
+  userFullName,
+  workspaces,
+  activeWorkspace,
+  children,
+}: AppShellProps) {
+  const t = getDictionary(locale);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [wsDropdownOpen, setWsDropdownOpen] = useState(false);
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
+
+  // New workspace modal state
+  const [wsName, setWsName] = useState("");
+  const [wsType, setWsType] = useState<WorkspaceType>("personal");
+  const [wsCurrency, setWsCurrency] = useState<CurrencyCode>("IDR");
+  const [wsTimezone, setWsTimezone] = useState("Asia/Jakarta");
+  const [wsError, setWsError] = useState<string | null>(null);
+
+  const navItems = [
+    { href: `/${locale}/dashboard`, label: t.nav.dashboard, icon: LayoutDashboard },
+    { href: `/${locale}/transactions`, label: t.nav.transactions, icon: ArrowLeftRight },
+    { href: `/${locale}/budgets`, label: t.nav.budgets, icon: PiggyBank },
+    { href: `/${locale}/categories`, label: t.nav.categories, icon: Tags },
+    { href: `/${locale}/accounts`, label: t.nav.accounts, icon: Wallet },
+    { href: `/${locale}/reports`, label: t.nav.reports, icon: BarChart3 },
+    { href: `/${locale}/settings`, label: t.nav.settings, icon: Settings },
+  ];
+
+  const mobileBottomItems = [
+    navItems[0],
+    navItems[1],
+    navItems[2],
+    navItems[5],
+  ];
+
+  const otherLocale: Locale = locale === "id" ? "en" : "id";
+  const switchedLocalePath = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${otherLocale}`);
+
+  function isActiveLink(href: string) {
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
+  function handleSwitchWorkspace(workspaceId: string) {
+    setWsDropdownOpen(false);
+    if (workspaceId === activeWorkspace.id) return;
+    startTransition(async () => {
+      const res = await switchWorkspaceAction(locale, workspaceId);
+      if (!res.ok) {
+        toast.error(res.error ?? "Gagal mengganti workspace");
+        return;
+      }
+      router.refresh();
+    });
+  }
+
+  function handleCreateWorkspace(e: React.FormEvent) {
+    e.preventDefault();
+    setWsError(null);
+    if (!wsName.trim()) {
+      setWsError(locale === "en" ? "Workspace name is required." : "Nama workspace wajib diisi.");
+      return;
+    }
+
+    startTransition(async () => {
+      const res = await createWorkspaceAction(locale, {
+        name: wsName.trim(),
+        type: wsType,
+        currency: wsCurrency,
+        timezone: wsTimezone,
+      });
+      if (!res.ok) {
+        setWsError(res.error ?? "Gagal membuat workspace.");
+        return;
+      }
+      toast.success(
+        locale === "en" ? "Workspace created." : "Workspace baru berhasil dibuat."
+      );
+      setWsName("");
+      setCreateModalOpen(false);
+      router.refresh();
+    });
+  }
+
+  function handleLogout() {
+    startTransition(async () => {
+      await logoutAction(locale);
+    });
+  }
+
+  return (
+    <div className="min-h-dvh flex flex-col lg:flex-row bg-[#F6F5F0]">
+      {/* Desktop Sidebar */}
+      <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 border-r border-[#DFDDD4] bg-white z-30">
+        <div className="px-5 py-4 border-b border-[#DFDDD4]">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href={`/${locale}/dashboard`}
+              className="flex items-center gap-2.5 font-bold text-[#17191C] tracking-tight text-lg"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#115E3F] text-white text-sm font-bold">
+                FT
+              </span>
+              <span>{t.appName}</span>
+            </Link>
+            <Link
+              href={switchedLocalePath}
+              className="inline-flex h-8 items-center justify-center rounded-md border border-[#DFDDD4] bg-[#F6F5F0] px-2 text-xs font-semibold text-[#17191C] hover:bg-[#E6E3D8]"
+              aria-label={locale === "id" ? "Switch language to English" : "Ubah bahasa ke Indonesia"}
+            >
+              {otherLocale.toUpperCase()}
+            </Link>
+          </div>
+
+          {/* Workspace Switcher */}
+          <div className="relative mt-4">
+            <button
+              type="button"
+              onClick={() => setWsDropdownOpen((v) => !v)}
+              aria-expanded={wsDropdownOpen}
+              className="w-full min-h-11 flex items-center justify-between gap-2 rounded-lg border border-[#DFDDD4] bg-[#FAF9F5] px-3 py-2 text-left hover:bg-[#F1EFE8] cursor-pointer"
+            >
+              <div className="min-w-0">
+                <p className="text-xs text-[#4E535C] truncate">
+                  {t.workspace.types[activeWorkspace.type]} · {activeWorkspace.currency}
+                </p>
+                <p className="text-sm font-semibold text-[#17191C] truncate">
+                  {activeWorkspace.name}
+                </p>
+              </div>
+              <ChevronDown className="h-4 w-4 text-[#4E535C] shrink-0" aria-hidden="true" />
+            </button>
+
+            {wsDropdownOpen && (
+              <div className="absolute left-0 right-0 mt-1.5 rounded-xl border border-[#DFDDD4] bg-white p-1.5 shadow-lg z-40">
+                <p className="px-2.5 py-1 text-xs font-medium text-[#4E535C]">
+                  {t.workspace.switchWorkspace}
+                </p>
+                <div className="max-h-52 overflow-y-auto space-y-0.5">
+                  {workspaces.map((ws) => (
+                    <button
+                      key={ws.id}
+                      type="button"
+                      onClick={() => handleSwitchWorkspace(ws.id)}
+                      className={cn(
+                        "w-full min-h-10 flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm cursor-pointer",
+                        ws.id === activeWorkspace.id
+                          ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
+                          : "text-[#17191C] hover:bg-[#F6F5F0]"
+                      )}
+                    >
+                      <span className="truncate">{ws.name}</span>
+                      {ws.id === activeWorkspace.id && (
+                        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-1.5 pt-1.5 border-t border-[#DFDDD4]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWsDropdownOpen(false);
+                      setCreateModalOpen(true);
+                    }}
+                    className="w-full min-h-10 flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[#115E3F] hover:bg-[#E8F4EE] cursor-pointer"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                    <span>{t.workspace.createWorkspace}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="px-3 pt-4 pb-2">
+          <Link
+            href={`/${locale}/transactions?new=1`}
+            className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-[#115E3F] px-3 py-2 text-sm font-medium text-white hover:bg-[#0C4930] transition-colors"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>{t.nav.quickRecord}</span>
+          </Link>
+        </div>
+
+        <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActiveLink(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "min-h-11 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
+                    : "text-[#353940] hover:bg-[#F6F5F0] hover:text-[#17191C]"
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="border-t border-[#DFDDD4] p-4 space-y-3">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-[#17191C] truncate">
+              {userFullName || userEmail}
+            </p>
+            <p className="text-xs text-[#4E535C] truncate">{userEmail}</p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full justify-start"
+            onClick={handleLogout}
+            loading={isPending}
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <span>{t.nav.logout}</span>
+          </Button>
+        </div>
+      </aside>
+
+      {/* Mobile Compact Header */}
+      <header className="no-print lg:hidden sticky top-0 z-30 border-b border-[#DFDDD4] bg-white px-4 py-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setCreateModalOpen(false)}
+            className="hidden"
+            tabIndex={-1}
+            aria-hidden="true"
+          />
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#115E3F] text-white text-xs font-bold">
+              FT
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="min-w-0 text-left cursor-pointer"
+            >
+              <p className="text-sm font-semibold text-[#17191C] truncate">
+                {activeWorkspace.name}
+              </p>
+              <p className="text-xs text-[#4E535C] truncate">
+                {t.workspace.types[activeWorkspace.type]} · {activeWorkspace.currency}
+              </p>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href={switchedLocalePath}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#DFDDD4] bg-[#F6F5F0] px-2.5 text-xs font-semibold text-[#17191C]"
+            >
+              {otherLocale.toUpperCase()}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#9E9B90] bg-white px-3 text-sm font-medium text-[#17191C] cursor-pointer"
+              aria-label={t.nav.menu}
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+              <span>{t.nav.menu}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Slide-Over Menu */}
+      {mobileMenuOpen && (
+        <div
+          className="no-print fixed inset-0 z-50 lg:hidden flex bg-black/45"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.nav.menu}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setMobileMenuOpen(false);
+          }}
+        >
+          <div className="w-80 max-w-[85vw] bg-white h-full flex flex-col shadow-xl">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#DFDDD4]">
+              <span className="font-bold text-[#17191C]">{t.appName}</span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#4E535C] hover:bg-[#F1EFE8] cursor-pointer"
+                aria-label={t.common.close}
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="p-4 border-b border-[#DFDDD4] space-y-2">
+              <p className="text-xs font-medium text-[#4E535C]">
+                {t.workspace.switchWorkspace}
+              </p>
+              <div className="space-y-1 max-h-40 overflow-y-auto">
+                {workspaces.map((ws) => (
+                  <button
+                    key={ws.id}
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleSwitchWorkspace(ws.id);
+                    }}
+                    className={cn(
+                      "w-full min-h-11 flex items-center justify-between rounded-lg px-3 text-sm cursor-pointer",
+                      ws.id === activeWorkspace.id
+                        ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
+                        : "bg-[#FAF9F5] text-[#17191C]"
+                    )}
+                  >
+                    <span className="truncate">{ws.name}</span>
+                    {ws.id === activeWorkspace.id && <Check className="h-4 w-4" aria-hidden="true" />}
+                  </button>
+                ))}
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setCreateModalOpen(true);
+                }}
+              >
+                <FolderKanban className="h-4 w-4" aria-hidden="true" />
+                <span>{t.workspace.createWorkspace}</span>
+              </Button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = isActiveLink(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "min-h-11 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium",
+                      active
+                        ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
+                        : "text-[#353940] hover:bg-[#F6F5F0]"
+                    )}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="p-4 border-t border-[#DFDDD4] space-y-2">
+              <p className="text-xs text-[#4E535C] truncate">{userEmail}</p>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={handleLogout}
+                loading={isPending}
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <span>{t.nav.logout}</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <main className="flex-1 lg:pl-64 min-w-0">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+          {children}
+        </div>
+      </main>
+
+      {/* Mobile Bottom Primary Nav Bar */}
+      <nav
+        aria-label="Primary mobile navigation"
+        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#DFDDD4] bg-white px-2 py-1.5"
+      >
+        <div className="grid grid-cols-4 gap-1">
+          {mobileBottomItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActiveLink(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "min-h-11 flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[11px] font-medium",
+                  active ? "text-[#115E3F] bg-[#E8F4EE]" : "text-[#4E535C]"
+                )}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span className="truncate max-w-full">{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* Create New Workspace Modal */}
+      <Modal
+        open={createModalOpen}
+        onClose={() => setCreateModalOpen(false)}
+        title={t.workspace.createWorkspace}
+      >
+        <form onSubmit={handleCreateWorkspace} className="space-y-4">
+          <div>
+            <FieldLabel htmlFor="new-ws-name" required>
+              {t.onboarding.workspaceName}
+            </FieldLabel>
+            <Input
+              id="new-ws-name"
+              value={wsName}
+              onChange={(e) => setWsName(e.target.value)}
+              placeholder={locale === "en" ? "e.g. Coffee Shop, Personal" : "Contoh: Usaha Kopi, Pribadi"}
+              required
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <FieldLabel htmlFor="new-ws-type">{t.onboarding.workspaceType}</FieldLabel>
+              <Select
+                id="new-ws-type"
+                value={wsType}
+                onChange={(e) => setWsType(e.target.value as WorkspaceType)}
+              >
+                <option value="personal">{t.workspace.types.personal}</option>
+                <option value="business">{t.workspace.types.business}</option>
+                <option value="project">{t.workspace.types.project}</option>
+                <option value="other">{t.workspace.types.other}</option>
+              </Select>
+            </div>
+            <div>
+              <FieldLabel htmlFor="new-ws-currency">{t.onboarding.currency}</FieldLabel>
+              <Select
+                id="new-ws-currency"
+                value={wsCurrency}
+                onChange={(e) => setWsCurrency(e.target.value as CurrencyCode)}
+              >
+                <option value="IDR">IDR (Rupiah)</option>
+                <option value="USD">USD ($)</option>
+                <option value="SGD">SGD (S$)</option>
+                <option value="EUR">EUR (€)</option>
+              </Select>
+            </div>
+          </div>
+
+          <div>
+            <FieldLabel htmlFor="new-ws-tz">{t.onboarding.timezone}</FieldLabel>
+            <Select
+              id="new-ws-tz"
+              value={wsTimezone}
+              onChange={(e) => setWsTimezone(e.target.value)}
+            >
+              {TIMEZONE_OPTIONS.map((tz) => (
+                <option key={tz} value={tz}>
+                  {tz}
+                </option>
+              ))}
+            </Select>
+          </div>
+
+          <FieldError message={wsError} />
+
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
+            <Button
+              variant="outline"
+              onClick={() => setCreateModalOpen(false)}
+              disabled={isPending}
+            >
+              {t.common.cancel}
+            </Button>
+            <Button type="submit" loading={isPending}>
+              {t.common.create}
+            </Button>
+          </div>
+        </form>
+      </Modal>
+    </div>
+  );
+}

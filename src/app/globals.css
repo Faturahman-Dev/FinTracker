@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #F6F5F0;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1EFE8;
+  --color-border: #DFDDD4;
+  --color-border-strong: #9E9B90;
+  --color-ink: #17191C;
+  --color-ink-muted: #4E535C;
+  --color-accent: #115E3F;
+  --color-accent-hover: #0C4930;
+  --color-accent-soft: #E8F4EE;
+  --color-income: #115E3F;
+  --color-income-soft: #E8F4EE;
+  --color-expense: #B42318;
+  --color-expense-soft: #FDECEB;
+  --color-transfer: #1D4ED8;
+  --color-transfer-soft: #EBF2FE;
+  --color-warning: #9A3412;
+  --color-warning-soft: #FFF3E6;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-money {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-clean-card {
+    border: 1px solid #D1D5DB !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+}
