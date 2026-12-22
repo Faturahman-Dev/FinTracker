@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { LOCALE_COOKIE, WORKSPACE_COOKIE } from "@/lib/i18n/config";
 import { getSupabaseEnvStatus } from "@/lib/supabase/env";
@@ -20,8 +20,42 @@ export interface ActionResult<T = undefined> {
   data?: T;
 }
 
-function getAppBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+async function getAppBaseUrl(): Promise<string> {
+  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, "");
+  }
+
+  try {
+    const hdrs = await headers();
+    const origin = hdrs.get("origin");
+    if (origin) {
+      return origin.replace(/\/+$/, "");
+    }
+    const forwardedHost = hdrs.get("x-forwarded-host") ?? hdrs.get("host");
+    if (forwardedHost) {
+      const proto =
+        hdrs.get("x-forwarded-proto") ??
+        (forwardedHost.includes("localhost") || forwardedHost.startsWith("127.")
+          ? "http"
+          : "https");
+      return `${proto}://${forwardedHost}`.replace(/\/+$/, "");
+    }
+  } catch {
+    // Fallback to Vercel env or localhost below
+  }
+
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) {
+    return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  return "http://localhost:3000";
 }
 
 export async function loginAction(
@@ -70,13 +104,14 @@ export async function registerAction(
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Input tidak valid." };
   }
 
+  const baseUrl = await getAppBaseUrl();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
       data: { full_name: parsed.data.fullName },
-      emailRedirectTo: `${getAppBaseUrl()}/auth/callback?next=/${locale}/onboarding`,
+      emailRedirectTo: `${baseUrl}/auth/callback?next=/${locale}/onboarding`,
     },
   });
 
@@ -108,9 +143,10 @@ export async function forgotPasswordAction(
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Email tidak valid." };
   }
 
+  const baseUrl = await getAppBaseUrl();
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: `${getAppBaseUrl()}/auth/callback?next=/${locale}/reset-password`,
+    redirectTo: `${baseUrl}/auth/callback?next=/${locale}/reset-password`,
   });
 
   if (error) {
