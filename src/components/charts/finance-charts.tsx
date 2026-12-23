@@ -14,6 +14,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useTheme } from "@/components/theme/theme-provider";
 import { formatMoney, parseDecimalToMinor } from "@/lib/money";
 import type { CurrencyCode, Locale } from "@/types/database";
 
@@ -29,7 +30,7 @@ export interface ChartCategoryDatum {
   percentage: number;
 }
 
-const CATEGORY_COLORS = [
+const LIGHT_CATEGORY_COLORS = [
   "#115E3F",
   "#B42318",
   "#1D4ED8",
@@ -38,6 +39,17 @@ const CATEGORY_COLORS = [
   "#0F766E",
   "#7C2D12",
   "#3730A3",
+];
+
+const DARK_CATEGORY_COLORS = [
+  "#34B87E",
+  "#EF645B",
+  "#60A5FA",
+  "#F59E0B",
+  "#9CA3AF",
+  "#2DD4BF",
+  "#FB923C",
+  "#818CF8",
 ];
 
 function formatCompactAxis(val: number, locale: Locale): string {
@@ -71,7 +83,7 @@ export function CashflowBarChart({
 }) {
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border[#DFDDD4] bg-[#FAF9F5] px-4 text-center text-sm text-ink-muted[#4E535C]">
+      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border bg-surface-raised px-4 text-center text-sm text-ink-muted">
         {emptyLabel}
       </div>
     );
@@ -81,44 +93,47 @@ export function CashflowBarChart({
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E6E3D8" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 12, fill: "#4E535C" }}
-            axisLine={{ stroke: "#DFDDD4" }}
+            tick={{ fontSize: 12, fill: "var(--chart-axis)" }}
+            axisLine={{ stroke: "var(--chart-axis-line)" }}
             tickLine={false}
           />
           <YAxis
             tickFormatter={(v) => formatCompactAxis(Number(v), locale)}
-            tick={{ fontSize: 12, fill: "#4E535C" }}
+            tick={{ fontSize: 12, fill: "var(--chart-axis)" }}
             axisLine={false}
             tickLine={false}
             width={54}
           />
           <Tooltip
+            cursor={{ fill: "var(--surface-subtle)", opacity: 0.6 }}
             formatter={(value: number | string) =>
               formatMoney(parseDecimalToMinor(Number(value)), currency, locale)
             }
             contentStyle={{
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #DFDDD4",
+              backgroundColor: "var(--surface)",
+              border: "1px solid var(--border)",
               borderRadius: "8px",
               fontSize: "12px",
-              color: "#17191C",
+              color: "var(--ink)",
             }}
+            itemStyle={{ color: "var(--ink)" }}
+            labelStyle={{ color: "var(--ink-muted)" }}
           />
-          <Legend wrapperStyle={{ fontSize: "12px" }} />
+          <Legend wrapperStyle={{ fontSize: "12px", color: "var(--ink)" }} />
           <Bar
             dataKey="income"
             name={incomeLabel}
-            fill="#115E3F"
+            fill="var(--income-bar)"
             radius={[4, 4, 0, 0]}
             maxBarSize={36}
           />
           <Bar
             dataKey="expense"
             name={expenseLabel}
-            fill="#B42318"
+            fill="var(--expense-bar)"
             radius={[4, 4, 0, 0]}
             maxBarSize={36}
           />
@@ -139,9 +154,13 @@ export function CategoryExpenseChart({
   locale: Locale;
   emptyLabel: string;
 }) {
+  const { resolvedTheme } = useTheme();
+  const palette =
+    resolvedTheme === "dark" ? DARK_CATEGORY_COLORS : LIGHT_CATEGORY_COLORS;
+
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border[#DFDDD4] bg-[#FAF9F5] px-4 text-center text-sm text-ink-muted[#4E535C]">
+      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border bg-surface-raised px-4 text-center text-sm text-ink-muted">
         {emptyLabel}
       </div>
     );
@@ -165,8 +184,8 @@ export function CategoryExpenseChart({
               {data.map((entry, idx) => (
                 <Cell
                   key={entry.name}
-                  fill={CATEGORY_COLORS[idx % CATEGORY_COLORS.length]}
-                  stroke="#FFFFFF"
+                  fill={palette[idx % palette.length]}
+                  stroke="var(--surface)"
                   strokeWidth={2}
                 />
               ))}
@@ -176,11 +195,13 @@ export function CategoryExpenseChart({
                 formatMoney(parseDecimalToMinor(Number(value)), currency, locale)
               }
               contentStyle={{
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #DFDDD4",
+                backgroundColor: "var(--surface)",
+                border: "1px solid var(--border)",
                 borderRadius: "8px",
                 fontSize: "12px",
+                color: "var(--ink)",
               }}
+              itemStyle={{ color: "var(--ink)" }}
             />
           </PieChart>
         </ResponsiveContainer>
@@ -193,17 +214,17 @@ export function CategoryExpenseChart({
               <span
                 className="h-2.5 w-2.5 rounded-sm shrink-0"
                 style={{
-                  backgroundColor: CATEGORY_COLORS[idx % CATEGORY_COLORS.length],
+                  backgroundColor: palette[idx % palette.length],
                 }}
                 aria-hidden="true"
               />
-              <span className="truncate text-ink[#17191C]">{item.name}</span>
+              <span className="truncate text-ink">{item.name}</span>
             </span>
             <span className="shrink-0 text-right tabular-money">
-              <span className="font-semibold text-ink[#17191C]">
+              <span className="font-semibold text-ink">
                 {formatMoney(parseDecimalToMinor(item.value), currency, locale)}
               </span>
-              <span className="ml-1.5 text-xs text-ink-muted[#4E535C]">
+              <span className="ml-1.5 text-xs text-ink-muted">
                 ({item.percentage.toFixed(1)}%)
               </span>
             </span>

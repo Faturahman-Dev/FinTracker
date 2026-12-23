@@ -255,6 +255,18 @@ export interface Dictionary {
     subtitle: string;
     profileSection: string;
     preferencesSection: string;
+    appearanceSection: string;
+    appearanceDesc: string;
+    themeLight: string;
+    themeLightDesc: string;
+    themeDark: string;
+    themeDarkDesc: string;
+    themeSystem: string;
+    themeSystemDesc: string;
+    themeSavedLight: string;
+    themeSavedDark: string;
+    themeSavedSystem: string;
+    themeActiveLabel: string;
     language: string;
     dateFormat: string;
     workspaceSection: string;
@@ -543,6 +555,18 @@ const id: Dictionary = {
     subtitle: "Atur profil, preferensi tampilan, anggota workspace, dan pencadangan data.",
     profileSection: "Profil Pengguna",
     preferencesSection: "Bahasa & Format Tanggal",
+    appearanceSection: "Tampilan Aplikasi",
+    appearanceDesc: "Pilih mode terang, mode gelap, atau sesuaikan otomatis dengan pengaturan perangkat Anda.",
+    themeLight: "Mode Terang",
+    themeLightDesc: "Latar kertas terang dengan kontras tinggi untuk pencatatan siang hari.",
+    themeDark: "Mode Gelap",
+    themeDarkDesc: "Permukaan gelap redup silau untuk kenyamanan mata di ruang minim cahaya.",
+    themeSystem: "Ikuti Sistem",
+    themeSystemDesc: "Menyesuaikan otomatis dengan preferensi tema sistem operasi perangkat.",
+    themeSavedLight: "Mode terang diaktifkan.",
+    themeSavedDark: "Mode gelap diaktifkan.",
+    themeSavedSystem: "Tema disesuaikan mengikuti sistem perangkat.",
+    themeActiveLabel: "Aktif",
     language: "Bahasa Aplikasi",
     dateFormat: "Format Tanggal",
     workspaceSection: "Pengaturan Workspace",
@@ -831,6 +855,18 @@ const en: Dictionary = {
     subtitle: "Manage your profile, language preferences, workspace members, and backups.",
     profileSection: "User Profile",
     preferencesSection: "Language & Date Format",
+    appearanceSection: "Appearance",
+    appearanceDesc: "Switch between light mode, dark mode, or follow your device preference automatically.",
+    themeLight: "Light Mode",
+    themeLightDesc: "Warm bright paper surfaces built for clear daytime bookkeeping.",
+    themeDark: "Dark Mode",
+    themeDarkDesc: "Low-glare warm charcoal surfaces comfortable in dim lighting.",
+    themeSystem: "System",
+    themeSystemDesc: "Automatically follows your operating system appearance setting.",
+    themeSavedLight: "Light mode enabled.",
+    themeSavedDark: "Dark mode enabled.",
+    themeSavedSystem: "Theme set to follow your system.",
+    themeActiveLabel: "Active",
     language: "App Language",
     dateFormat: "Date Format",
     workspaceSection: "Workspace Settings",

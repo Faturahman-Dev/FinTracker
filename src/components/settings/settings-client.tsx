@@ -13,6 +13,7 @@ import {
   updateProfileAction,
   updateWorkspaceAction,
 } from "@/actions/workspace";
+import { ThemeSelectorCard } from "@/components/settings/theme-selector";
 import {
   Badge,
   Button,
@@ -214,15 +215,18 @@ export function SettingsClient({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#17191C]">
+        <h1 className="text-2xl font-bold tracking-tight text-ink">
           {t.settings.title}
         </h1>
-        <p className="mt-1 text-sm text-[#4E535C]">{t.settings.subtitle}</p>
+        <p className="mt-1 text-sm text-ink-muted">{t.settings.subtitle}</p>
       </div>
+
+      {/* Appearance / Theme Mode */}
+      <ThemeSelectorCard locale={locale} />
 
       {/* Profile & Preferences */}
       <Card>
-        <h2 className="text-base font-semibold text-[#17191C] mb-4">
+        <h2 className="text-base font-semibold text-ink mb-4">
           {t.settings.profileSection} & {t.settings.preferencesSection}
         </h2>
         <form onSubmit={handleSaveProfile} className="space-y-4">
@@ -281,7 +285,7 @@ export function SettingsClient({
       {/* Workspace Settings */}
       <Card>
         <div className="flex items-center justify-between gap-2 mb-4">
-          <h2 className="text-base font-semibold text-[#17191C]">
+          <h2 className="text-base font-semibold text-ink">
             {t.settings.workspaceSection}
           </h2>
           <Badge tone={isOwner ? "income" : "neutral"}>
@@ -290,7 +294,7 @@ export function SettingsClient({
         </div>
 
         {!isOwner && (
-          <p className="mb-4 rounded-lg border border-[#DFDDD4] bg-[#FAF9F5] p-3 text-xs text-[#4E535C]">
+          <p className="mb-4 rounded-lg border border-border bg-surface-raised p-3 text-xs text-ink-muted">
             {t.settings.ownerOnlyHint}
           </p>
         )}
@@ -370,14 +374,14 @@ export function SettingsClient({
       {/* Multi-Member Collaboration (MVP) */}
       <Card className="space-y-5">
         <div className="flex items-center gap-2">
-          <Users className="h-5 w-5 text-[#4E535C]" aria-hidden="true" />
-          <h2 className="text-base font-semibold text-[#17191C]">
+          <Users className="h-5 w-5 text-ink-muted" aria-hidden="true" />
+          <h2 className="text-base font-semibold text-ink">
             {t.settings.membersSection}
           </h2>
         </div>
 
         {isOwner && (
-          <form onSubmit={handleInvite} className="space-y-3 rounded-xl border border-[#DFDDD4] bg-[#FAF9F5] p-4">
+          <form onSubmit={handleInvite} className="space-y-3 rounded-xl border border-border bg-surface-raised p-4">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
               <div className="sm:col-span-6">
                 <FieldLabel htmlFor="inv-email" required>
@@ -412,7 +416,7 @@ export function SettingsClient({
             </div>
 
             {lastInviteUrl && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-[#B6DEC9] bg-[#E8F4EE] p-3 text-xs text-[#0D4A31]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-accent-soft-border bg-accent-soft p-3 text-xs text-accent-soft-ink">
                 <span className="font-mono break-all">{lastInviteUrl}</span>
                 <Button
                   variant="outline"
@@ -429,22 +433,22 @@ export function SettingsClient({
         )}
 
         {/* Active Members List */}
-        <ul className="divide-y divide-[#ECEAE2]">
+        <ul className="divide-y divide-border-subtle">
           {members.map((m) => (
             <li
               key={m.member_id}
               className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="min-w-0">
-                <p className="text-sm font-medium text-[#17191C] truncate">
+                <p className="text-sm font-medium text-ink truncate">
                   {m.full_name}{" "}
                   {m.user_id === userId && (
-                    <span className="text-xs text-[#4E535C]">
+                    <span className="text-xs text-ink-muted">
                       ({locale === "en" ? "You" : "Anda"})
                     </span>
                   )}
                 </p>
-                <p className="text-xs text-[#4E535C] truncate">{m.email}</p>
+                <p className="text-xs text-ink-muted truncate">{m.email}</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -465,7 +469,7 @@ export function SettingsClient({
                       variant="ghost"
                       size="sm"
                       onClick={() => handleRemoveMember(m.member_id)}
-                      className="text-[#B42318] hover:bg-[#FDECEB]"
+                      className="text-expense-text hover:bg-expense-soft"
                       disabled={isPending}
                     >
                       {t.settings.removeMember}
@@ -494,8 +498,8 @@ export function SettingsClient({
 
         {/* Pending Invitations */}
         {isOwner && invitations.length > 0 && (
-          <div className="pt-3 border-t border-[#DFDDD4] space-y-2.5">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-[#4E535C]">
+          <div className="pt-3 border-t border-border space-y-2.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
               {t.settings.pendingInvitations}
             </h3>
             <ul className="space-y-2">
@@ -504,11 +508,11 @@ export function SettingsClient({
                 return (
                   <li
                     key={inv.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-[#ECEAE2] bg-[#FAF9F5] px-3 py-2.5 text-sm"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-border-subtle bg-surface-raised px-3 py-2.5 text-sm"
                   >
                     <div className="min-w-0">
-                      <p className="font-medium text-[#17191C] truncate">{inv.email}</p>
-                      <p className="text-xs text-[#4E535C]">
+                      <p className="font-medium text-ink truncate">{inv.email}</p>
+                      <p className="text-xs text-ink-muted">
                         {t.workspace.roles[inv.role]}
                       </p>
                     </div>
@@ -527,7 +531,7 @@ export function SettingsClient({
                         variant="ghost"
                         size="sm"
                         onClick={() => handleRevoke(inv.id)}
-                        className="text-[#B42318] hover:bg-[#FDECEB]"
+                        className="text-expense-text hover:bg-expense-soft"
                         disabled={isPending}
                       >
                         {t.settings.revokeInvite}
@@ -544,14 +548,14 @@ export function SettingsClient({
       {/* Export / Backup */}
       <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-[#17191C]">
+          <h2 className="text-base font-semibold text-ink">
             {t.settings.backupSection}
           </h2>
-          <p className="mt-1 text-sm text-[#4E535C]">{t.settings.backupDesc}</p>
+          <p className="mt-1 text-sm text-ink-muted">{t.settings.backupDesc}</p>
         </div>
         <a
           href={`/api/export/csv?workspaceId=${encodeURIComponent(workspace.id)}`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#9E9B90] bg-white px-4 text-sm font-medium text-[#17191C] hover:bg-[#F6F5F0] shrink-0"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-canvas shrink-0 transition-colors"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           <span>{t.settings.downloadCsvBackup}</span>
@@ -560,14 +564,14 @@ export function SettingsClient({
 
       {/* Danger Zone */}
       {isOwner && (
-        <Card className="border-[#F5C2BE] bg-[#FFF8F7] space-y-4">
+        <Card className="border-expense-soft-border bg-danger-surface space-y-4">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="h-5 w-5 text-[#B42318] shrink-0 mt-0.5" aria-hidden="true" />
+            <ShieldAlert className="h-5 w-5 text-expense-text shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h2 className="text-base font-semibold text-[#912018]">
+              <h2 className="text-base font-semibold text-expense-soft-ink">
                 {t.settings.dangerSection}
               </h2>
-              <p className="mt-1 text-sm text-[#912018]/90">
+              <p className="mt-1 text-sm text-expense-soft-ink/90">
                 {t.settings.deleteWorkspaceDesc}
               </p>
             </div>
@@ -596,14 +600,14 @@ export function SettingsClient({
         maxWidth="max-w-md"
       >
         <form onSubmit={handleDeleteWorkspace} className="space-y-4">
-          <p className="text-sm text-[#4E535C] leading-relaxed">
+          <p className="text-sm text-ink-muted leading-relaxed">
             {t.settings.deleteWorkspaceDesc}
           </p>
           {deleteError && <ErrorBanner message={deleteError} />}
           <div>
             <FieldLabel htmlFor="confirm-del-ws" required>
               {t.settings.deleteWorkspaceConfirmLabel}{" "}
-              <strong className="text-[#17191C]">{workspace.name}</strong>
+              <strong className="text-ink">{workspace.name}</strong>
             </FieldLabel>
             <Input
               id="confirm-del-ws"

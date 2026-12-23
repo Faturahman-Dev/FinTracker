@@ -100,13 +100,13 @@ export default async function PrintReportPage({
   );
 
   return (
-    <div className="min-h-dvh bg-white text-[#17191C]">
+    <div className="min-h-dvh bg-surface text-ink">
       {/* Non-printing action bar */}
-      <div className="no-print border-b border-[#DFDDD4] bg-[#FAF9F5] px-4 py-3">
+      <div className="no-print border-b border-border bg-surface-raised px-4 py-3">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/${locale}/reports?period=${encodeURIComponent(range.preset)}&from=${encodeURIComponent(range.startDate)}&to=${encodeURIComponent(range.endDate)}`}
-            className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#17191C] hover:text-[#115E3F]"
+            className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-ink hover:text-accent-text"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{t.reports.backToReports}</span>
@@ -117,20 +117,20 @@ export default async function PrintReportPage({
 
       {/* Printable A4 Report Body */}
       <article className="max-w-4xl mx-auto px-6 py-8 space-y-8">
-        <header className="border-b-2 border-[#17191C] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <header className="border-b-2 border-ink pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#4E535C]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
               {t.appName} · {t.workspace.types[activeWorkspace.type]}
             </p>
-            <h1 className="mt-1 text-2xl font-bold text-[#17191C]">
+            <h1 className="mt-1 text-2xl font-bold text-ink">
               {t.reports.printViewTitle}
             </h1>
-            <p className="mt-0.5 text-sm font-medium text-[#17191C]">
+            <p className="mt-0.5 text-sm font-medium text-ink">
               {activeWorkspace.name} ({currency})
             </p>
           </div>
-          <div className="text-sm text-[#4E535C] sm:text-right">
-            <p className="font-semibold text-[#17191C]">
+          <div className="text-sm text-ink-muted sm:text-right">
+            <p className="font-semibold text-ink">
               {formatDisplayDate(range.startDate, locale, dateFormat)} -{" "}
               {formatDisplayDate(range.endDate, locale, dateFormat)}
             </p>
@@ -142,21 +142,21 @@ export default async function PrintReportPage({
 
         {/* Key Summary Band */}
         <section className="grid grid-cols-3 gap-4 print-break-avoid">
-          <div className="rounded-lg border border-[#D1D5DB] p-4">
-            <p className="text-xs text-[#4E535C]">{t.dashboard.totalIncome}</p>
-            <p className="mt-1 text-lg font-bold tabular-money text-[#115E3F]">
+          <div className="rounded-lg border border-border p-4">
+            <p className="text-xs text-ink-muted">{t.dashboard.totalIncome}</p>
+            <p className="mt-1 text-lg font-bold tabular-money text-income-text">
               {formatMoney(comparison.current.totalIncome, currency, locale)}
             </p>
           </div>
-          <div className="rounded-lg border border-[#D1D5DB] p-4">
-            <p className="text-xs text-[#4E535C]">{t.dashboard.totalExpense}</p>
-            <p className="mt-1 text-lg font-bold tabular-money text-[#B42318]">
+          <div className="rounded-lg border border-border p-4">
+            <p className="text-xs text-ink-muted">{t.dashboard.totalExpense}</p>
+            <p className="mt-1 text-lg font-bold tabular-money text-expense-text">
               {formatMoney(comparison.current.totalExpense, currency, locale)}
             </p>
           </div>
-          <div className="rounded-lg border border-[#D1D5DB] p-4 bg-[#FAF9F5]">
-            <p className="text-xs text-[#4E535C]">{t.dashboard.netCashflow}</p>
-            <p className="mt-1 text-lg font-bold tabular-money text-[#17191C]">
+          <div className="rounded-lg border border-border p-4 bg-surface-raised">
+            <p className="text-xs text-ink-muted">{t.dashboard.netCashflow}</p>
+            <p className="mt-1 text-lg font-bold tabular-money text-ink">
               {formatMoney(comparison.current.netCashflow, currency, locale, {
                 showSign: true,
               })}
@@ -164,31 +164,31 @@ export default async function PrintReportPage({
           </div>
         </section>
 
-        <p className="text-xs text-[#4E535C]">{t.reports.cashflowDisclaimer}</p>
+        <p className="text-xs text-ink-muted">{t.reports.cashflowDisclaimer}</p>
 
         {/* Expense Breakdown */}
         <section className="space-y-3 print-break-avoid">
-          <h2 className="text-base font-bold border-b border-[#D1D5DB] pb-1.5">
+          <h2 className="text-base font-bold border-b border-border pb-1.5">
             {t.reports.expenseByCategory}
           </h2>
           {expenseBreakdown.length === 0 ? (
-            <p className="text-sm text-[#4E535C]">{t.dashboard.expenseByCategoryEmpty}</p>
+            <p className="text-sm text-ink-muted">{t.dashboard.expenseByCategoryEmpty}</p>
           ) : (
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-[#D1D5DB] text-xs font-semibold text-[#4E535C]">
+                <tr className="border-b border-border text-xs font-semibold text-ink-muted">
                   <th className="py-2">{t.common.category}</th>
                   <th className="py-2 text-right">{t.categories.transactionCount}</th>
                   <th className="py-2 text-right">%</th>
                   <th className="py-2 text-right">{t.common.amount}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB] tabular-money">
+              <tbody className="divide-y divide-border-subtle tabular-money">
                 {expenseBreakdown.map((item) => (
                   <tr key={item.categoryId}>
                     <td className="py-2 font-medium">{item.categoryName}</td>
-                    <td className="py-2 text-right text-[#4E535C]">{item.count}</td>
-                    <td className="py-2 text-right text-[#4E535C]">
+                    <td className="py-2 text-right text-ink-muted">{item.count}</td>
+                    <td className="py-2 text-right text-ink-muted">
                       {item.percentage.toFixed(1)}%
                     </td>
                     <td className="py-2 text-right font-semibold">
@@ -203,22 +203,22 @@ export default async function PrintReportPage({
 
         {/* Account Balance Snapshot */}
         <section className="space-y-3 print-break-avoid">
-          <h2 className="text-base font-bold border-b border-[#D1D5DB] pb-1.5">
+          <h2 className="text-base font-bold border-b border-border pb-1.5">
             {t.reports.accountBalanceSummary}
           </h2>
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-[#D1D5DB] text-xs font-semibold text-[#4E535C]">
+              <tr className="border-b border-border text-xs font-semibold text-ink-muted">
                 <th className="py-2">{t.common.account}</th>
                 <th className="py-2 text-right">{t.accounts.openingBalance}</th>
                 <th className="py-2 text-right">{t.accounts.currentBalance}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E7EB] tabular-money">
+            <tbody className="divide-y divide-border-subtle tabular-money">
               {accountSnapshot.map((acc) => (
                 <tr key={acc.accountId}>
                   <td className="py-2 font-medium">{acc.accountName}</td>
-                  <td className="py-2 text-right text-[#4E535C]">
+                  <td className="py-2 text-right text-ink-muted">
                     {formatMoney(acc.openingBalance, currency, locale)}
                   </td>
                   <td className="py-2 text-right font-semibold">
@@ -232,15 +232,15 @@ export default async function PrintReportPage({
 
         {/* Posted Transaction History */}
         <section className="space-y-3">
-          <h2 className="text-base font-bold border-b border-[#D1D5DB] pb-1.5">
+          <h2 className="text-base font-bold border-b border-border pb-1.5">
             {t.reports.periodHistory} ({periodTransactions.length})
           </h2>
           {periodTransactions.length === 0 ? (
-            <p className="text-sm text-[#4E535C]">{t.dashboard.cashflowChartEmpty}</p>
+            <p className="text-sm text-ink-muted">{t.dashboard.cashflowChartEmpty}</p>
           ) : (
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#D1D5DB] text-xs font-semibold text-[#4E535C]">
+                <tr className="border-b border-border text-xs font-semibold text-ink-muted">
                   <th className="py-2 pr-2">{t.common.date}</th>
                   <th className="py-2 px-2">{t.common.type}</th>
                   <th className="py-2 px-2">{t.common.category}</th>
@@ -249,7 +249,7 @@ export default async function PrintReportPage({
                   <th className="py-2 pl-2 text-right">{t.common.amount}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB]">
+              <tbody className="divide-y divide-border-subtle">
                 {periodTransactions.map((tx) => (
                   <tr key={tx.id}>
                     <td className="py-2 pr-2 whitespace-nowrap tabular-money">

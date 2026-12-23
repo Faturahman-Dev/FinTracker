@@ -84,18 +84,18 @@ export function OnboardingClient({
   return (
     <div className="space-y-6">
       {pendingInvites.length > 0 && (
-        <Card className="space-y-3 border-[#B6DEC9] bg-[#F4FAF7]">
-          <h2 className="text-base font-semibold text-[#0D4A31]">
+        <Card className="space-y-3 border-accent-soft-border bg-accent-card">
+          <h2 className="text-base font-semibold text-accent-soft-ink">
             {t.onboarding.pendingInvitesTitle}
           </h2>
           <div className="space-y-2.5">
             {pendingInvites.map((inv) => (
               <div
                 key={inv.invitation_id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-[#DFDDD4] bg-white p-3.5"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#17191C]">
+                  <p className="text-sm font-semibold text-ink">
                     {inv.workspace_name}
                   </p>
                   <div className="mt-1 flex items-center gap-2">
@@ -176,8 +176,8 @@ export function OnboardingClient({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#DFDDD4] space-y-4">
-            <h2 className="text-sm font-semibold text-[#17191C]">
+          <div className="pt-4 border-t border-border space-y-4">
+            <h2 className="text-sm font-semibold text-ink">
               {t.onboarding.initialAccountSection}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

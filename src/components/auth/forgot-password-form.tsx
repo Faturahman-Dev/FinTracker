@@ -30,12 +30,12 @@ export function ForgotPasswordForm({ locale }: { locale: Locale }) {
   if (sent) {
     return (
       <div className="space-y-4">
-        <div className="rounded-lg border border-[#B6DEC9] bg-[#E8F4EE] p-4 text-sm text-[#0D4A31]">
+        <div className="rounded-lg border border-accent-soft-border bg-accent-soft p-4 text-sm text-accent-soft-ink">
           {t.auth.checkEmailNotice}
         </div>
         <Link
           href={`/${locale}/login`}
-          className="inline-flex w-full min-h-11 items-center justify-center rounded-lg border border-[#9E9B90] bg-white px-4 text-sm font-medium text-[#17191C] hover:bg-[#F6F5F0]"
+          className="inline-flex w-full min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-canvas"
         >
           {t.auth.backToLogin}
         </Link>
@@ -65,10 +65,10 @@ export function ForgotPasswordForm({ locale }: { locale: Locale }) {
         {t.auth.sendResetLink}
       </Button>
 
-      <p className="pt-2 text-center text-sm text-[#4E535C]">
+      <p className="pt-2 text-center text-sm text-ink-muted">
         <Link
           href={`/${locale}/login`}
-          className="font-semibold text-[#115E3F] hover:underline"
+          className="font-semibold text-accent-text hover:underline"
         >
           {t.auth.backToLogin}
         </Link>

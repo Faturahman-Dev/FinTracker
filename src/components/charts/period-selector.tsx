@@ -81,8 +81,8 @@ export function PeriodSelector({
               className={cn(
                 "min-h-10 rounded-lg border px-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer",
                 active
-                  ? "border-[#115E3F] bg-[#115E3F] text-white"
-                  : "border-[#DFDDD4] bg-white text-[#353940] hover:bg-[#F1EFE8]"
+                  ? "border-accent bg-accent text-white"
+                  : "border-border bg-surface text-ink-secondary hover:bg-surface-subtle"
               )}
             >
               {t.periods[preset]}
@@ -94,12 +94,12 @@ export function PeriodSelector({
       {showCustom && (
         <form
           onSubmit={applyCustom}
-          className="flex flex-col sm:flex-row sm:items-end gap-2.5 rounded-xl border border-[#DFDDD4] bg-white p-3"
+          className="flex flex-col sm:flex-row sm:items-end gap-2.5 rounded-xl border border-border bg-surface p-3"
         >
           <div className="flex-1">
             <label
               htmlFor="period-from"
-              className="block text-xs font-medium text-[#4E535C] mb-1"
+              className="block text-xs font-medium text-ink-muted mb-1"
             >
               {t.periods.from}
             </label>
@@ -114,7 +114,7 @@ export function PeriodSelector({
           <div className="flex-1">
             <label
               htmlFor="period-to"
-              className="block text-xs font-medium text-[#4E535C] mb-1"
+              className="block text-xs font-medium text-ink-muted mb-1"
             >
               {t.periods.to}
             </label>

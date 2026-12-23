@@ -152,23 +152,23 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-dvh flex flex-col lg:flex-row bg-[#F6F5F0]">
+    <div className="min-h-dvh flex flex-col lg:flex-row bg-canvas">
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 border-r border-[#DFDDD4] bg-white z-30">
-        <div className="px-5 py-4 border-b border-[#DFDDD4]">
+      <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 border-r border-border bg-surface z-30 transition-colors">
+        <div className="px-5 py-4 border-b border-border">
           <div className="flex items-center justify-between gap-2">
             <Link
               href={`/${locale}/dashboard`}
-              className="flex items-center gap-2.5 font-bold text-[#17191C] tracking-tight text-lg"
+              className="flex items-center gap-2.5 font-bold text-ink tracking-tight text-lg"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#115E3F] text-white text-sm font-bold">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white text-sm font-bold">
                 FT
               </span>
               <span>{t.appName}</span>
             </Link>
             <Link
               href={switchedLocalePath}
-              className="inline-flex h-8 items-center justify-center rounded-md border border-[#DFDDD4] bg-[#F6F5F0] px-2 text-xs font-semibold text-[#17191C] hover:bg-[#E6E3D8]"
+              className="inline-flex h-8 items-center justify-center rounded-md border border-border bg-canvas px-2 text-xs font-semibold text-ink hover:bg-surface-subtle-hover transition-colors"
               aria-label={locale === "id" ? "Switch language to English" : "Ubah bahasa ke Indonesia"}
             >
               {otherLocale.toUpperCase()}
@@ -181,22 +181,22 @@ export function AppShell({
               type="button"
               onClick={() => setWsDropdownOpen((v) => !v)}
               aria-expanded={wsDropdownOpen}
-              className="w-full min-h-11 flex items-center justify-between gap-2 rounded-lg border border-[#DFDDD4] bg-[#FAF9F5] px-3 py-2 text-left hover:bg-[#F1EFE8] cursor-pointer"
+              className="w-full min-h-11 flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-raised px-3 py-2 text-left hover:bg-surface-subtle cursor-pointer transition-colors"
             >
               <div className="min-w-0">
-                <p className="text-xs text-[#4E535C] truncate">
+                <p className="text-xs text-ink-muted truncate">
                   {t.workspace.types[activeWorkspace.type]} · {activeWorkspace.currency}
                 </p>
-                <p className="text-sm font-semibold text-[#17191C] truncate">
+                <p className="text-sm font-semibold text-ink truncate">
                   {activeWorkspace.name}
                 </p>
               </div>
-              <ChevronDown className="h-4 w-4 text-[#4E535C] shrink-0" aria-hidden="true" />
+              <ChevronDown className="h-4 w-4 text-ink-muted shrink-0" aria-hidden="true" />
             </button>
 
             {wsDropdownOpen && (
-              <div className="absolute left-0 right-0 mt-1.5 rounded-xl border border-[#DFDDD4] bg-white p-1.5 shadow-lg z-40">
-                <p className="px-2.5 py-1 text-xs font-medium text-[#4E535C]">
+              <div className="absolute left-0 right-0 mt-1.5 rounded-xl border border-border bg-surface p-1.5 shadow-lg z-40">
+                <p className="px-2.5 py-1 text-xs font-medium text-ink-muted">
                   {t.workspace.switchWorkspace}
                 </p>
                 <div className="max-h-52 overflow-y-auto space-y-0.5">
@@ -208,8 +208,8 @@ export function AppShell({
                       className={cn(
                         "w-full min-h-10 flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm cursor-pointer",
                         ws.id === activeWorkspace.id
-                          ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
-                          : "text-[#17191C] hover:bg-[#F6F5F0]"
+                          ? "bg-accent-soft text-accent-soft-ink font-semibold"
+                          : "text-ink hover:bg-canvas"
                       )}
                     >
                       <span className="truncate">{ws.name}</span>
@@ -219,14 +219,14 @@ export function AppShell({
                     </button>
                   ))}
                 </div>
-                <div className="mt-1.5 pt-1.5 border-t border-[#DFDDD4]">
+                <div className="mt-1.5 pt-1.5 border-t border-border">
                   <button
                     type="button"
                     onClick={() => {
                       setWsDropdownOpen(false);
                       setCreateModalOpen(true);
                     }}
-                    className="w-full min-h-10 flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[#115E3F] hover:bg-[#E8F4EE] cursor-pointer"
+                    className="w-full min-h-10 flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-accent-text hover:bg-accent-soft cursor-pointer"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     <span>{t.workspace.createWorkspace}</span>
@@ -240,7 +240,7 @@ export function AppShell({
         <div className="px-3 pt-4 pb-2">
           <Link
             href={`/${locale}/transactions?new=1`}
-            className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-[#115E3F] px-3 py-2 text-sm font-medium text-white hover:bg-[#0C4930] transition-colors"
+            className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>{t.nav.quickRecord}</span>
@@ -259,8 +259,8 @@ export function AppShell({
                 className={cn(
                   "min-h-11 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
-                    : "text-[#353940] hover:bg-[#F6F5F0] hover:text-[#17191C]"
+                    ? "bg-accent-soft text-accent-soft-ink font-semibold"
+                    : "text-ink-secondary hover:bg-canvas hover:text-ink"
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -270,12 +270,12 @@ export function AppShell({
           })}
         </nav>
 
-        <div className="border-t border-[#DFDDD4] p-4 space-y-3">
+        <div className="border-t border-border p-4 space-y-3">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-[#17191C] truncate">
+            <p className="text-sm font-medium text-ink truncate">
               {userFullName || userEmail}
             </p>
-            <p className="text-xs text-[#4E535C] truncate">{userEmail}</p>
+            <p className="text-xs text-ink-muted truncate">{userEmail}</p>
           </div>
           <Button
             variant="outline"
@@ -291,7 +291,7 @@ export function AppShell({
       </aside>
 
       {/* Mobile Compact Header */}
-      <header className="no-print lg:hidden sticky top-0 z-30 border-b border-[#DFDDD4] bg-white px-4 py-2.5">
+      <header className="no-print lg:hidden sticky top-0 z-30 border-b border-border bg-surface px-4 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
@@ -301,7 +301,7 @@ export function AppShell({
             aria-hidden="true"
           />
           <div className="flex items-center gap-2 min-w-0">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#115E3F] text-white text-xs font-bold">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-white text-xs font-bold">
               FT
             </span>
             <button
@@ -309,10 +309,10 @@ export function AppShell({
               onClick={() => setMobileMenuOpen(true)}
               className="min-w-0 text-left cursor-pointer"
             >
-              <p className="text-sm font-semibold text-[#17191C] truncate">
+              <p className="text-sm font-semibold text-ink truncate">
                 {activeWorkspace.name}
               </p>
-              <p className="text-xs text-[#4E535C] truncate">
+              <p className="text-xs text-ink-muted truncate">
                 {t.workspace.types[activeWorkspace.type]} · {activeWorkspace.currency}
               </p>
             </button>
@@ -321,14 +321,14 @@ export function AppShell({
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href={switchedLocalePath}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#DFDDD4] bg-[#F6F5F0] px-2.5 text-xs font-semibold text-[#17191C]"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-canvas px-2.5 text-xs font-semibold text-ink"
             >
               {otherLocale.toUpperCase()}
             </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#9E9B90] bg-white px-3 text-sm font-medium text-[#17191C] cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 text-sm font-medium text-ink cursor-pointer"
               aria-label={t.nav.menu}
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
@@ -341,7 +341,7 @@ export function AppShell({
       {/* Mobile Slide-Over Menu */}
       {mobileMenuOpen && (
         <div
-          className="no-print fixed inset-0 z-50 lg:hidden flex bg-black/45"
+          className="no-print fixed inset-0 z-50 lg:hidden flex bg-black/55"
           role="dialog"
           aria-modal="true"
           aria-label={t.nav.menu}
@@ -349,21 +349,21 @@ export function AppShell({
             if (e.target === e.currentTarget) setMobileMenuOpen(false);
           }}
         >
-          <div className="w-80 max-w-[85vw] bg-white h-full flex flex-col shadow-xl">
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#DFDDD4]">
-              <span className="font-bold text-[#17191C]">{t.appName}</span>
+          <div className="w-80 max-w-[85vw] bg-surface h-full flex flex-col shadow-xl">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-border">
+              <span className="font-bold text-ink">{t.appName}</span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#4E535C] hover:bg-[#F1EFE8] cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle cursor-pointer"
                 aria-label={t.common.close}
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-4 border-b border-[#DFDDD4] space-y-2">
-              <p className="text-xs font-medium text-[#4E535C]">
+            <div className="p-4 border-b border-border space-y-2">
+              <p className="text-xs font-medium text-ink-muted">
                 {t.workspace.switchWorkspace}
               </p>
               <div className="space-y-1 max-h-40 overflow-y-auto">
@@ -378,8 +378,8 @@ export function AppShell({
                     className={cn(
                       "w-full min-h-11 flex items-center justify-between rounded-lg px-3 text-sm cursor-pointer",
                       ws.id === activeWorkspace.id
-                        ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
-                        : "bg-[#FAF9F5] text-[#17191C]"
+                        ? "bg-accent-soft text-accent-soft-ink font-semibold"
+                        : "bg-surface-raised text-ink"
                     )}
                   >
                     <span className="truncate">{ws.name}</span>
@@ -413,8 +413,8 @@ export function AppShell({
                     className={cn(
                       "min-h-11 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium",
                       active
-                        ? "bg-[#E8F4EE] text-[#0D4A31] font-semibold"
-                        : "text-[#353940] hover:bg-[#F6F5F0]"
+                        ? "bg-accent-soft text-accent-soft-ink font-semibold"
+                        : "text-ink-secondary hover:bg-canvas"
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -424,8 +424,8 @@ export function AppShell({
               })}
             </nav>
 
-            <div className="p-4 border-t border-[#DFDDD4] space-y-2">
-              <p className="text-xs text-[#4E535C] truncate">{userEmail}</p>
+            <div className="p-4 border-t border-border space-y-2">
+              <p className="text-xs text-ink-muted truncate">{userEmail}</p>
               <Button
                 variant="outline"
                 className="w-full"
@@ -450,7 +450,7 @@ export function AppShell({
       {/* Mobile Bottom Primary Nav Bar */}
       <nav
         aria-label="Primary mobile navigation"
-        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#DFDDD4] bg-white px-2 py-1.5"
+        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-border bg-surface px-2 py-1.5"
       >
         <div className="grid grid-cols-4 gap-1">
           {mobileBottomItems.map((item) => {
@@ -463,7 +463,7 @@ export function AppShell({
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "min-h-11 flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[11px] font-medium",
-                  active ? "text-[#115E3F] bg-[#E8F4EE]" : "text-[#4E535C]"
+                  active ? "text-accent-soft-ink bg-accent-soft" : "text-ink-muted"
                 )}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />

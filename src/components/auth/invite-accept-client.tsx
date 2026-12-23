@@ -39,7 +39,7 @@ export function InviteAcceptClient({
         <ErrorBanner message={t.invite.invalidOrExpired} />
         <Link
           href={`/${locale}/dashboard`}
-          className="inline-flex w-full min-h-11 items-center justify-center rounded-lg border border-[#9E9B90] bg-white px-4 text-sm font-medium text-[#17191C] hover:bg-[#F6F5F0]"
+          className="inline-flex w-full min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-canvas"
         >
           {t.nav.dashboard}
         </Link>
@@ -67,16 +67,16 @@ export function InviteAcceptClient({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-lg border border-[#DFDDD4] bg-[#FAF9F5] p-4 space-y-2">
-        <p className="text-sm text-[#4E535C]">{t.invite.invitedTo}</p>
-        <p className="text-lg font-bold text-[#17191C]">{preview.workspace_name}</p>
+      <div className="rounded-lg border border-border bg-surface-raised p-4 space-y-2">
+        <p className="text-sm text-ink-muted">{t.invite.invitedTo}</p>
+        <p className="text-lg font-bold text-ink">{preview.workspace_name}</p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <Badge tone="neutral">{t.workspace.types[preview.workspace_type]}</Badge>
           <Badge tone="income">
             {t.invite.asRole} {t.workspace.roles[preview.role]}
           </Badge>
         </div>
-        <p className="text-xs text-[#4E535C] pt-1">{preview.email}</p>
+        <p className="text-xs text-ink-muted pt-1">{preview.email}</p>
       </div>
 
       {error && <ErrorBanner message={error} />}
@@ -84,7 +84,7 @@ export function InviteAcceptClient({
       {!currentUserEmail ? (
         <Link
           href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/invite/${token}`)}`}
-          className="inline-flex w-full min-h-11 items-center justify-center rounded-lg bg-[#115E3F] px-4 text-sm font-medium text-white hover:bg-[#0C4930]"
+          className="inline-flex w-full min-h-11 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover"
         >
           {t.invite.loginToAccept}
         </Link>

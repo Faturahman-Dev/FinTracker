@@ -30,28 +30,28 @@ export default async function OnboardingPage({
   const otherLocale = locale === "id" ? "en" : "id";
 
   return (
-    <div className="min-h-dvh bg-[#F6F5F0] py-8 px-4">
+    <div className="min-h-dvh bg-canvas py-8 px-4">
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 font-bold text-[#17191C] text-lg">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#115E3F] text-white text-sm font-bold">
+          <span className="flex items-center gap-2 font-bold text-ink text-lg">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white text-sm font-bold">
               FT
             </span>
             {t.appName}
           </span>
           <Link
             href={`/${otherLocale}/onboarding`}
-            className="inline-flex min-h-10 items-center rounded-lg border border-[#DFDDD4] bg-white px-3 text-xs font-semibold text-[#17191C]"
+            className="inline-flex min-h-10 items-center rounded-lg border border-border bg-surface px-3 text-xs font-semibold text-ink hover:bg-surface-subtle transition-colors"
           >
             {otherLocale.toUpperCase()}
           </Link>
         </div>
 
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#17191C]">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             {t.onboarding.title}
           </h1>
-          <p className="mt-1.5 text-sm text-[#4E535C]">{t.onboarding.subtitle}</p>
+          <p className="mt-1.5 text-sm text-ink-muted">{t.onboarding.subtitle}</p>
         </div>
 
         <OnboardingClient locale={locale} pendingInvites={pendingInvites} />

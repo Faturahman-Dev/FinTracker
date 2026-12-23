@@ -139,10 +139,10 @@ export default async function DashboardPage({
       {/* Header & Period Controls */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#17191C]">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             {t.dashboard.title}
           </h1>
-          <p className="mt-1 text-sm text-[#4E535C]">
+          <p className="mt-1 text-sm text-ink-muted">
             {formatDisplayDate(range.startDate, locale, dateFormat)} -{" "}
             {formatDisplayDate(range.endDate, locale, dateFormat)} ·{" "}
             {activeWorkspace.name}
@@ -150,7 +150,7 @@ export default async function DashboardPage({
         </div>
         <Link
           href={`/${locale}/transactions?new=1`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#115E3F] px-4 text-sm font-medium text-white hover:bg-[#0C4930] transition-colors shrink-0"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover transition-colors shrink-0"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>{t.nav.quickRecord}</span>
@@ -167,30 +167,30 @@ export default async function DashboardPage({
       {/* Primary Focal Financial Band (Asymmetric Hierarchy) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Focal Card: Net Cashflow + Balance */}
-        <Card className="lg:col-span-5 flex flex-col justify-between bg-[#FAF9F5] border-[#C9C6B8]">
+        <Card className="lg:col-span-5 flex flex-col justify-between bg-surface-raised border-border-focal">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#4E535C]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
               {t.dashboard.netCashflow}
             </p>
             <p
               className={`mt-2 text-3xl sm:text-4xl font-bold tabular-money tracking-tight ${
-                summary.netCashflow < BigInt(0) ? "text-[#B42318]" : "text-[#115E3F]"
+                summary.netCashflow < BigInt(0) ? "text-expense-text" : "text-income-text"
               }`}
             >
               {formatMoney(summary.netCashflow, currency, locale, { showSign: true })}
             </p>
-            <p className="mt-1 text-xs text-[#4E535C]">{t.dashboard.subtitle}</p>
+            <p className="mt-1 text-xs text-ink-muted">{t.dashboard.subtitle}</p>
           </div>
-          <div className="mt-5 pt-4 border-t border-[#DFDDD4] flex items-center justify-between gap-2">
+          <div className="mt-5 pt-4 border-t border-border flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs text-[#4E535C]">{t.dashboard.totalBalance}</p>
-              <p className="text-lg font-bold tabular-money text-[#17191C]">
+              <p className="text-xs text-ink-muted">{t.dashboard.totalBalance}</p>
+              <p className="text-lg font-bold tabular-money text-ink">
                 {formatMoney(totalBalanceMinor, currency, locale)}
               </p>
             </div>
             <Link
               href={`/${locale}/accounts`}
-              className="text-xs font-semibold text-[#115E3F] hover:underline"
+              className="text-xs font-semibold text-accent-text hover:underline"
             >
               {t.nav.accounts}
             </Link>
@@ -201,18 +201,18 @@ export default async function DashboardPage({
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Card className="flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-medium text-[#4E535C]">
+              <span className="text-sm font-medium text-ink-muted">
                 {t.dashboard.totalIncome}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E8F4EE] text-[#0D4A31]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-income-soft text-income-soft-ink">
                 <ArrowDownLeft className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
             <div className="mt-4">
-              <p className="text-2xl font-bold tabular-money text-[#115E3F]">
+              <p className="text-2xl font-bold tabular-money text-income-text">
                 {formatMoney(summary.totalIncome, currency, locale)}
               </p>
-              <p className="mt-1 text-xs text-[#4E535C]">
+              <p className="mt-1 text-xs text-ink-muted">
                 {summary.incomeCount} {locale === "en" ? "posted entries" : "transaksi tercatat"} ·{" "}
                 {t.dashboard.periodHint}
               </p>
@@ -221,18 +221,18 @@ export default async function DashboardPage({
 
           <Card className="flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-medium text-[#4E535C]">
+              <span className="text-sm font-medium text-ink-muted">
                 {t.dashboard.totalExpense}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FDECEB] text-[#912018]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-expense-soft text-expense-soft-ink">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
             <div className="mt-4">
-              <p className="text-2xl font-bold tabular-money text-[#B42318]">
+              <p className="text-2xl font-bold tabular-money text-expense-text">
                 {formatMoney(summary.totalExpense, currency, locale)}
               </p>
-              <p className="mt-1 text-xs text-[#4E535C]">
+              <p className="mt-1 text-xs text-ink-muted">
                 {summary.expenseCount} {locale === "en" ? "posted entries" : "transaksi tercatat"} ·{" "}
                 {t.dashboard.periodHint}
               </p>
@@ -242,28 +242,28 @@ export default async function DashboardPage({
           {/* Accounts strip */}
           <Card className="sm:col-span-2">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <h2 className="text-sm font-semibold text-[#17191C] flex items-center gap-2">
-                <Wallet className="h-4 w-4 text-[#4E535C]" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-ink flex items-center gap-2">
+                <Wallet className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                 <span>{t.dashboard.accountsOverviewTitle}</span>
               </h2>
               <Link
                 href={`/${locale}/accounts`}
-                className="text-xs font-semibold text-[#115E3F] hover:underline"
+                className="text-xs font-semibold text-accent-text hover:underline"
               >
                 {t.common.edit}
               </Link>
             </div>
             {activeAccountBalances.length === 0 ? (
-              <p className="text-sm text-[#4E535C]">{t.accounts.emptyDesc}</p>
+              <p className="text-sm text-ink-muted">{t.accounts.emptyDesc}</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {activeAccountBalances.slice(0, 6).map((acc) => (
                   <div
                     key={acc.accountId}
-                    className="rounded-lg border border-[#ECEAE2] bg-[#FAF9F5] px-3 py-2"
+                    className="rounded-lg border border-border-subtle bg-surface-raised px-3 py-2"
                   >
-                    <p className="text-xs text-[#4E535C] truncate">{acc.accountName}</p>
-                    <p className="mt-0.5 text-sm font-bold tabular-money text-[#17191C]">
+                    <p className="text-xs text-ink-muted truncate">{acc.accountName}</p>
+                    <p className="mt-0.5 text-sm font-bold tabular-money text-ink">
                       {formatMoney(acc.currentBalance, currency, locale)}
                     </p>
                   </div>
@@ -277,7 +277,7 @@ export default async function DashboardPage({
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Card className="lg:col-span-7 space-y-4">
-          <h2 className="text-base font-semibold text-[#17191C]">
+          <h2 className="text-base font-semibold text-ink">
             {t.dashboard.cashflowChartTitle}
           </h2>
           <CashflowBarChart
@@ -291,7 +291,7 @@ export default async function DashboardPage({
         </Card>
 
         <Card className="lg:col-span-5 space-y-4">
-          <h2 className="text-base font-semibold text-[#17191C]">
+          <h2 className="text-base font-semibold text-ink">
             {t.dashboard.expenseByCategoryTitle}
           </h2>
           <CategoryExpenseChart
@@ -307,12 +307,12 @@ export default async function DashboardPage({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <Card className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#17191C]">
+            <h2 className="text-base font-semibold text-ink">
               {t.dashboard.recentTransactionsTitle}
             </h2>
             <Link
               href={`/${locale}/transactions`}
-              className="text-xs font-semibold text-[#115E3F] hover:underline"
+              className="text-xs font-semibold text-accent-text hover:underline"
             >
               {t.dashboard.viewAllTransactions}
             </Link>
@@ -325,14 +325,14 @@ export default async function DashboardPage({
               action={
                 <Link
                   href={`/${locale}/transactions?new=1`}
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#115E3F] px-4 text-sm font-medium text-white hover:bg-[#0C4930]"
+                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover"
                 >
                   {t.dashboard.recordFirstTransaction}
                 </Link>
               }
             />
           ) : (
-            <ul className="divide-y divide-[#ECEAE2]">
+            <ul className="divide-y divide-border-subtle">
               {recentTransactions.map((tx) => {
                 const cat = tx.category_id ? categoryMap.get(tx.category_id) : null;
                 const src = accountMap.get(tx.account_id);
@@ -350,10 +350,10 @@ export default async function DashboardPage({
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                           tx.type === "income"
-                            ? "bg-[#E8F4EE] text-[#0D4A31]"
+                            ? "bg-income-soft text-income-soft-ink"
                             : tx.type === "expense"
-                              ? "bg-[#FDECEB] text-[#912018]"
-                              : "bg-[#EBF2FE] text-[#1E40AF]"
+                              ? "bg-expense-soft text-expense-soft-ink"
+                              : "bg-transfer-soft text-transfer-soft-ink"
                         }`}
                       >
                         {tx.type === "transfer" ? (
@@ -363,12 +363,12 @@ export default async function DashboardPage({
                         )}
                       </span>
                       <div className="min-w-0">
-                        <p className={`text-sm font-medium text-[#17191C] truncate ${isVoided ? "line-through" : ""}`}>
+                        <p className={`text-sm font-medium text-ink truncate ${isVoided ? "line-through" : ""}`}>
                           {tx.type === "transfer"
                             ? `${t.transactions.types.transfer}: ${src?.name ?? "-"} -> ${dest?.name ?? "-"}`
                             : (cat?.name ?? "-")}
                         </p>
-                        <p className="text-xs text-[#4E535C] truncate">
+                        <p className="text-xs text-ink-muted truncate">
                           {formatDisplayDate(tx.transaction_date, locale, dateFormat)}
                           {tx.description ? ` · ${tx.description}` : ""}
                         </p>
@@ -378,12 +378,12 @@ export default async function DashboardPage({
                       <p
                         className={`text-sm font-semibold tabular-money ${
                           isVoided
-                            ? "text-[#4E535C] line-through"
+                            ? "text-ink-muted line-through"
                             : tx.type === "income"
-                              ? "text-[#115E3F]"
+                              ? "text-income-text"
                               : tx.type === "expense"
-                                ? "text-[#B42318]"
-                                : "text-[#1D4ED8]"
+                                ? "text-expense-text"
+                                : "text-transfer-text"
                         }`}
                       >
                         {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
@@ -402,12 +402,12 @@ export default async function DashboardPage({
 
         <Card className="lg:col-span-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#17191C]">
+            <h2 className="text-base font-semibold text-ink">
               {t.dashboard.budgetSummaryTitle}
             </h2>
             <Link
               href={`/${locale}/budgets`}
-              className="text-xs font-semibold text-[#115E3F] hover:underline"
+              className="text-xs font-semibold text-accent-text hover:underline"
             >
               {t.dashboard.viewAllBudgets}
             </Link>
@@ -420,7 +420,7 @@ export default async function DashboardPage({
               action={
                 <Link
                   href={`/${locale}/budgets`}
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[#9E9B90] bg-white px-4 text-sm font-medium text-[#17191C] hover:bg-[#F6F5F0]"
+                  className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-canvas"
                 >
                   {t.budgets.addBudget}
                 </Link>
@@ -439,7 +439,7 @@ export default async function DashboardPage({
                 return (
                   <div key={item.budgetId} className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-sm">
-                      <span className="font-medium text-[#17191C] truncate">
+                      <span className="font-medium text-ink truncate">
                         {item.categoryName ?? t.budgets.allExpenses}
                       </span>
                       <Badge tone={tone}>
@@ -451,19 +451,19 @@ export default async function DashboardPage({
                         <span>{item.percentUsed.toFixed(0)}%</span>
                       </Badge>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-[#ECEAE2] overflow-hidden">
+                    <div className="h-2 w-full rounded-full bg-border-subtle overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
                           item.status === "exceeded"
-                            ? "bg-[#B42318]"
+                            ? "bg-expense-bar"
                             : item.status === "warning"
-                              ? "bg-[#C2410C]"
-                              : "bg-[#115E3F]"
+                              ? "bg-warning-bar"
+                              : "bg-income-bar"
                         }`}
                         style={{ width: `${barWidth}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-xs text-[#4E535C] tabular-money">
+                    <div className="flex items-center justify-between text-xs text-ink-muted tabular-money">
                       <span>
                         {t.budgets.spent}: {formatMoney(item.spentAmount, currency, locale)}
                       </span>

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { Toaster } from "sonner";
 import { PwaRegister } from "@/components/layout/pwa-register";
+import { ThemeProvider } from "@/components/theme/theme-provider";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -56,16 +57,14 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-[#F6F5F0] text-[#17191C] antialiased">
-        <PwaRegister />
-        {children}
-        <Toaster
-          position="top-right"
-          richColors
-          toastOptions={{
-            className: "font-sans",
-          }}
-        />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-dvh bg-canvas text-ink antialiased transition-colors duration-150">
+        <ThemeProvider>
+          <PwaRegister />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

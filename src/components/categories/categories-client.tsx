@@ -159,10 +159,10 @@ export function CategoriesClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#17191C]">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             {t.categories.title}
           </h1>
-          <p className="mt-1 text-sm text-[#4E535C]">{t.categories.subtitle}</p>
+          <p className="mt-1 text-sm text-ink-muted">{t.categories.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -175,7 +175,7 @@ export function CategoriesClient({
         <div
           role="tablist"
           aria-label={t.categories.title}
-          className="inline-flex rounded-lg border border-[#DFDDD4] bg-white p-1 self-start"
+          className="inline-flex rounded-lg border border-border bg-surface p-1 self-start"
         >
           {(["expense", "income"] as const).map((tab) => (
             <button
@@ -187,8 +187,8 @@ export function CategoriesClient({
               className={cn(
                 "min-h-10 rounded-md px-4 text-sm font-medium transition-colors cursor-pointer",
                 activeTab === tab
-                  ? "bg-[#115E3F] text-white"
-                  : "text-[#4E535C] hover:text-[#17191C]"
+                  ? "bg-accent text-white"
+                  : "text-ink-muted hover:text-ink"
               )}
             >
               {tab === "expense" ? t.categories.expenseTab : t.categories.incomeTab}
@@ -196,12 +196,12 @@ export function CategoriesClient({
           ))}
         </div>
 
-        <label className="inline-flex items-center gap-2 text-sm text-[#4E535C] cursor-pointer select-none min-h-10">
+        <label className="inline-flex items-center gap-2 text-sm text-ink-muted cursor-pointer select-none min-h-10">
           <input
             type="checkbox"
             checked={showArchived}
             onChange={(e) => setShowArchived(e.target.checked)}
-            className="h-4 w-4 rounded border-[#9E9B90] accent-[#115E3F]"
+            className="h-4 w-4 rounded border-border-strong accent-accent"
           />
           <span>{t.categories.showArchived}</span>
         </label>
@@ -226,7 +226,7 @@ export function CategoriesClient({
               key={row.category.id}
               className={cn(
                 "flex flex-col justify-between gap-4",
-                row.category.is_archived && "opacity-75 bg-[#FAF9F5]"
+                row.category.is_archived && "opacity-75 bg-surface-raised"
               )}
             >
               <div className="flex items-start justify-between gap-3">
@@ -235,17 +235,17 @@ export function CategoriesClient({
                     className={cn(
                       "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                       row.category.type === "income"
-                        ? "bg-[#E8F4EE] text-[#0D4A31]"
-                        : "bg-[#FDECEB] text-[#912018]"
+                        ? "bg-income-soft text-income-soft-ink"
+                        : "bg-expense-soft text-expense-soft-ink"
                     )}
                   >
                     <CategoryIcon name={row.category.icon} className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-sm font-semibold text-[#17191C] truncate">
+                    <h2 className="text-sm font-semibold text-ink truncate">
                       {row.category.name}
                     </h2>
-                    <p className="text-xs text-[#4E535C]">
+                    <p className="text-xs text-ink-muted">
                       {row.transactionCount} {t.categories.transactionCount.toLowerCase()}
                     </p>
                   </div>
@@ -255,10 +255,10 @@ export function CategoriesClient({
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#DFDDD4]">
+              <div className="flex items-center justify-between pt-3 border-t border-border">
                 <div>
-                  <p className="text-[11px] text-[#4E535C]">{t.categories.totalRecorded}</p>
-                  <p className="text-sm font-semibold tabular-money text-[#17191C]">
+                  <p className="text-[11px] text-ink-muted">{t.categories.totalRecorded}</p>
+                  <p className="text-sm font-semibold tabular-money text-ink">
                     {formatMoney(BigInt(row.postedTotalMinor), currency, locale)}
                   </p>
                 </div>
@@ -294,7 +294,7 @@ export function CategoriesClient({
                       size="sm"
                       onClick={() => setDeleteTarget(row)}
                       aria-label={`${t.common.delete} ${row.category.name}`}
-                      className="text-[#B42318] hover:bg-[#FDECEB]"
+                      className="text-expense-text hover:bg-expense-soft"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </Button>
@@ -353,8 +353,8 @@ export function CategoriesClient({
                   className={cn(
                     "min-h-11 flex items-center justify-center rounded-lg border transition-colors cursor-pointer",
                     icon === opt.id
-                      ? "border-[#115E3F] bg-[#E8F4EE] text-[#0D4A31]"
-                      : "border-[#DFDDD4] bg-white text-[#4E535C] hover:bg-[#F6F5F0]"
+                      ? "border-accent bg-accent-soft text-accent-soft-ink"
+                      : "border-border bg-surface text-ink-muted hover:bg-canvas"
                   )}
                 >
                   <CategoryIcon name={opt.id} className="h-4 w-4" />

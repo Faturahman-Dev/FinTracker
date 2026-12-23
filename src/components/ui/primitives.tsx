@@ -15,15 +15,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#115E3F] text-white hover:bg-[#0C4930] border border-transparent disabled:opacity-55",
+    "bg-accent text-white hover:bg-accent-hover border border-transparent disabled:opacity-55",
   secondary:
-    "bg-[#F1EFE8] text-[#17191C] hover:bg-[#E6E3D8] border border-[#DFDDD4] disabled:opacity-55",
+    "bg-surface-subtle text-ink hover:bg-surface-subtle-hover border border-border disabled:opacity-55",
   outline:
-    "bg-white text-[#17191C] hover:bg-[#F6F5F0] border border-[#9E9B90] disabled:opacity-55",
+    "bg-surface text-ink hover:bg-canvas border border-border-strong disabled:opacity-55",
   ghost:
-    "bg-transparent text-[#17191C] hover:bg-[#F1EFE8] border border-transparent disabled:opacity-55",
+    "bg-transparent text-ink hover:bg-surface-subtle border border-transparent disabled:opacity-55",
   danger:
-    "bg-[#B42318] text-white hover:bg-[#912018] border border-transparent disabled:opacity-55",
+    "bg-expense-fill text-white hover:bg-expense-fill-hover border border-transparent disabled:opacity-55",
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
@@ -67,7 +67,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "w-full min-h-11 rounded-lg border border-[#9E9B90] bg-white px-3 py-2 text-sm text-[#17191C] placeholder:text-[#6B707A] transition-colors focus:border-[#115E3F] disabled:bg-[#F1EFE8] disabled:text-[#4E535C]",
+        "w-full min-h-11 rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent-text disabled:bg-surface-subtle disabled:text-ink-muted",
         className
       )}
       {...props}
@@ -82,7 +82,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "w-full rounded-lg border border-[#9E9B90] bg-white px-3 py-2 text-sm text-[#17191C] placeholder:text-[#6B707A] transition-colors focus:border-[#115E3F] disabled:bg-[#F1EFE8] disabled:text-[#4E535C]",
+        "w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent-text disabled:bg-surface-subtle disabled:text-ink-muted",
         className
       )}
       {...props}
@@ -98,7 +98,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "w-full min-h-11 rounded-lg border border-[#9E9B90] bg-white px-3 py-2 text-sm text-[#17191C] transition-colors focus:border-[#115E3F] disabled:bg-[#F1EFE8] disabled:text-[#4E535C]",
+        "w-full min-h-11 rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-ink transition-colors focus:border-accent-text disabled:bg-surface-subtle disabled:text-ink-muted",
         className
       )}
       {...props}
@@ -122,11 +122,11 @@ export function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className={cn("block text-sm font-medium text-[#17191C] mb-1.5", className)}
+      className={cn("block text-sm font-medium text-ink mb-1.5", className)}
     >
       {children}
       {required && (
-        <span className="text-[#B42318] ml-0.5" aria-hidden="true">
+        <span className="text-expense-text ml-0.5" aria-hidden="true">
           *
         </span>
       )}
@@ -137,7 +137,7 @@ export function FieldLabel({
 export function FieldError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="mt-1.5 text-xs font-medium text-[#B42318]">
+    <p role="alert" className="mt-1.5 text-xs font-medium text-expense-text">
       {message}
     </p>
   );
@@ -153,7 +153,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-[#DFDDD4] bg-white p-5 print-clean-card",
+        "rounded-xl border border-border bg-surface p-5 print-clean-card transition-colors",
         className
       )}
     >
@@ -165,11 +165,11 @@ export function Card({
 type BadgeTone = "neutral" | "income" | "expense" | "transfer" | "warning";
 
 const BADGE_STYLES: Record<BadgeTone, string> = {
-  neutral: "bg-[#F1EFE8] text-[#353940] border-[#DFDDD4]",
-  income: "bg-[#E8F4EE] text-[#0D4A31] border-[#B6DEC9]",
-  expense: "bg-[#FDECEB] text-[#912018] border-[#F5C2BE]",
-  transfer: "bg-[#EBF2FE] text-[#1E40AF] border-[#BFD6FC]",
-  warning: "bg-[#FFF3E6] text-[#9A3412] border-[#F9D0A8]",
+  neutral: "bg-surface-subtle text-ink-secondary border-border",
+  income: "bg-income-soft text-income-soft-ink border-income-soft-border",
+  expense: "bg-expense-soft text-expense-soft-ink border-expense-soft-border",
+  transfer: "bg-transfer-soft text-transfer-soft-ink border-transfer-soft-border",
+  warning: "bg-warning-soft text-warning-soft-ink border-warning-soft-border",
 };
 
 export function Badge({
@@ -228,7 +228,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -238,24 +238,24 @@ export function Modal({
     >
       <div
         className={cn(
-          "w-full rounded-xl border border-[#DFDDD4] bg-white p-6 shadow-xl my-auto max-h-[90dvh] overflow-y-auto",
+          "w-full rounded-xl border border-border bg-surface p-6 shadow-xl my-auto max-h-[90dvh] overflow-y-auto",
           maxWidth
         )}
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#DFDDD4]">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-border">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold text-[#17191C]">
+            <h2 id={titleId} className="text-lg font-semibold text-ink">
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm text-[#4E535C]">{description}</p>
+              <p className="mt-1 text-sm text-ink-muted">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#4E535C] hover:bg-[#F1EFE8] hover:text-[#17191C] cursor-pointer"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -289,7 +289,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-[#4E535C] leading-relaxed">{description}</p>
+      <p className="text-sm text-ink-muted leading-relaxed">{description}</p>
       <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
         <Button variant="outline" onClick={onClose} disabled={loading}>
           {cancelLabel}
@@ -318,14 +318,14 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#C7C4B8] bg-[#FAF9F5] px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border-strong bg-surface-raised px-6 py-12 text-center">
       {icon && (
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[#F1EFE8] text-[#4E535C]">
+        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-surface-subtle text-ink-muted">
           {icon}
         </div>
       )}
-      <h3 className="text-base font-semibold text-[#17191C]">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-[#4E535C]">{description}</p>
+      <h3 className="text-base font-semibold text-ink">{title}</h3>
+      <p className="mt-1 max-w-md text-sm text-ink-muted">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -343,7 +343,7 @@ export function ErrorBanner({
   return (
     <div
       role="alert"
-      className="flex flex-col sm:flex-row sm:items-start gap-3 rounded-xl border border-[#F5C2BE] bg-[#FDECEB] p-4 text-[#912018]"
+      className="flex flex-col sm:flex-row sm:items-start gap-3 rounded-xl border border-expense-soft-border bg-expense-soft p-4 text-expense-soft-ink"
     >
       <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="flex-1 min-w-0">
@@ -359,20 +359,20 @@ export function PageSkeleton({ label }: { label: string }) {
   return (
     <div className="space-y-6" role="status" aria-live="polite">
       <p className="sr-only">{label}</p>
-      <div className="h-8 w-52 rounded-lg bg-[#E6E3D8] animate-pulse" />
+      <div className="h-8 w-52 rounded-lg bg-surface-subtle-hover animate-pulse" />
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map((n) => (
           <div
             key={n}
-            className="h-28 rounded-xl border border-[#DFDDD4] bg-white p-5 space-y-3"
+            className="h-28 rounded-xl border border-border bg-surface p-5 space-y-3"
           >
-            <div className="h-4 w-24 rounded bg-[#E6E3D8] animate-pulse" />
-            <div className="h-7 w-36 rounded bg-[#E6E3D8] animate-pulse" />
+            <div className="h-4 w-24 rounded bg-surface-subtle-hover animate-pulse" />
+            <div className="h-7 w-36 rounded bg-surface-subtle-hover animate-pulse" />
           </div>
         ))}
       </div>
-      <div className="h-72 rounded-xl border border-[#DFDDD4] bg-white p-5">
-        <div className="h-full w-full rounded-lg bg-[#F1EFE8] animate-pulse" />
+      <div className="h-72 rounded-xl border border-border bg-surface p-5">
+        <div className="h-full w-full rounded-lg bg-surface-subtle animate-pulse" />
       </div>
     </div>
   );

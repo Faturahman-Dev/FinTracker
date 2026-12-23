@@ -173,10 +173,10 @@ export function BudgetsClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#17191C]">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             {t.budgets.title}
           </h1>
-          <p className="mt-1 text-sm text-[#4E535C]">{t.budgets.subtitle}</p>
+          <p className="mt-1 text-sm text-ink-muted">{t.budgets.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function BudgetsClient({
         </Button>
       </div>
 
-      <p className="rounded-xl border border-[#DFDDD4] bg-[#FAF9F5] px-4 py-3 text-xs text-[#4E535C]">
+      <p className="rounded-xl border border-border bg-surface-raised px-4 py-3 text-xs text-ink-muted">
         {t.budgets.exclusionNote}
       </p>
 
@@ -225,7 +225,7 @@ export function BudgetsClient({
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold text-[#17191C] truncate">
+                      <h2 className="text-base font-semibold text-ink truncate">
                         {item.categoryName ?? t.budgets.allExpenses}
                       </h2>
                       <Badge tone={tone}>
@@ -237,7 +237,7 @@ export function BudgetsClient({
                         <span>{statusText}</span>
                       </Badge>
                     </div>
-                    <p className="mt-1 text-xs text-[#4E535C]">
+                    <p className="mt-1 text-xs text-ink-muted">
                       {formatDisplayDate(item.startDate, locale, dateFormat)} -{" "}
                       {formatDisplayDate(item.endDate, locale, dateFormat)}
                     </p>
@@ -256,7 +256,7 @@ export function BudgetsClient({
                       size="sm"
                       onClick={() => setDeleteTarget(item)}
                       aria-label={t.common.delete}
-                      className="text-[#B42318] hover:bg-[#FDECEB]"
+                      className="text-expense-text hover:bg-expense-soft"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </Button>
@@ -265,40 +265,40 @@ export function BudgetsClient({
 
                 {/* Progress Bar */}
                 <div className="space-y-2">
-                  <div className="h-2.5 w-full rounded-full bg-[#ECEAE2] overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-border-subtle overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${
                         item.status === "exceeded"
-                          ? "bg-[#B42318]"
+                          ? "bg-expense-bar"
                           : item.status === "warning"
-                            ? "bg-[#C2410C]"
-                            : "bg-[#115E3F]"
+                            ? "bg-warning-bar"
+                            : "bg-income-bar"
                       }`}
                       style={{ width: `${barWidth}%` }}
                     />
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
-                      <p className="text-[#4E535C]">{t.budgets.spent}</p>
-                      <p className="font-semibold tabular-money text-[#17191C]">
+                      <p className="text-ink-muted">{t.budgets.spent}</p>
+                      <p className="font-semibold tabular-money text-ink">
                         {formatMoney(spentMinor, currency, locale)}
                       </p>
                     </div>
                     <div className="text-center">
-                      <p className="text-[#4E535C]">{t.budgets.budgetLimit}</p>
-                      <p className="font-semibold tabular-money text-[#17191C]">
+                      <p className="text-ink-muted">{t.budgets.budgetLimit}</p>
+                      <p className="font-semibold tabular-money text-ink">
                         {formatMoney(budgetMinor, currency, locale)}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[#4E535C]">
+                      <p className="text-ink-muted">
                         {remainingMinor < BigInt(0)
                           ? t.budgets.exceededBy
                           : t.budgets.remaining}
                       </p>
                       <p
                         className={`font-semibold tabular-money ${
-                          remainingMinor < BigInt(0) ? "text-[#B42318]" : "text-[#115E3F]"
+                          remainingMinor < BigInt(0) ? "text-expense-text" : "text-income-text"
                         }`}
                       >
                         {formatMoney(
@@ -309,7 +309,7 @@ export function BudgetsClient({
                       </p>
                     </div>
                   </div>
-                  <p className="text-xs font-medium text-[#4E535C] text-right tabular-money">
+                  <p className="text-xs font-medium text-ink-muted text-right tabular-money">
                     {item.percentUsed.toFixed(1)}%
                   </p>
                 </div>
