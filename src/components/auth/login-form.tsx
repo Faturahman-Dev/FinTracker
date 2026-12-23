@@ -65,9 +65,9 @@ export function LoginForm({
 
       <div>
         <div className="flex items-center justify-between mb-1.5">
-          <label htmlFor="login-password" className="text-sm font-medium text-[#17191C]">
+          <label htmlFor="login-password" className="text-sm font-medium text-ink[#17191C]">
             {t.auth.password}
-            <span className="text-[#B42318] ml-0.5">*</span>
+            <span className="text-expense[#B42318] ml-0.5">*</span>
           </label>
           <Link
             href={`/${locale}/forgot-password`}
@@ -90,7 +90,7 @@ export function LoginForm({
         {t.auth.signIn}
       </Button>
 
-      <p className="pt-2 text-center text-sm text-[#4E535C]">
+      <p className="pt-2 text-center text-sm text-ink-muted[#4E535C]">
         {t.auth.noAccount}{" "}
         <Link
           href={`/${locale}/register`}

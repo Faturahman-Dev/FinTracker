@@ -71,7 +71,7 @@ export function CashflowBarChart({
 }) {
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-[#DFDDD4] bg-[#FAF9F5] px-4 text-center text-sm text-[#4E535C]">
+      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border[#DFDDD4] bg-[#FAF9F5] px-4 text-center text-sm text-ink-muted[#4E535C]">
         {emptyLabel}
       </div>
     );
@@ -141,7 +141,7 @@ export function CategoryExpenseChart({
 }) {
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-[#DFDDD4] bg-[#FAF9F5] px-4 text-center text-sm text-[#4E535C]">
+      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border[#DFDDD4] bg-[#FAF9F5] px-4 text-center text-sm text-ink-muted[#4E535C]">
         {emptyLabel}
       </div>
     );
@@ -197,13 +197,13 @@ export function CategoryExpenseChart({
                 }}
                 aria-hidden="true"
               />
-              <span className="truncate text-[#17191C]">{item.name}</span>
+              <span className="truncate text-ink[#17191C]">{item.name}</span>
             </span>
             <span className="shrink-0 text-right tabular-money">
-              <span className="font-semibold text-[#17191C]">
+              <span className="font-semibold text-ink[#17191C]">
                 {formatMoney(parseDecimalToMinor(item.value), currency, locale)}
               </span>
-              <span className="ml-1.5 text-xs text-[#4E535C]">
+              <span className="ml-1.5 text-xs text-ink-muted[#4E535C]">
                 ({item.percentage.toFixed(1)}%)
               </span>
             </span>
