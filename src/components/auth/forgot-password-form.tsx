@@ -30,12 +30,12 @@ export function ForgotPasswordForm({ locale }: { locale: Locale }) {
   if (sent) {
     return (
       <div className="space-y-4">
-        <div className="rounded-lg border border-accent-soft-border bg-accent-soft p-4 text-sm text-accent-soft-ink">
+        <div className="rounded-lg border border-[var(--ft-income-border)] bg-[var(--ft-income-bg)] p-4 text-sm text-[var(--ft-income)]">
           {t.auth.checkEmailNotice}
         </div>
         <Link
           href={`/${locale}/login`}
-          className="inline-flex w-full min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-canvas"
+          className="ft-btn inline-flex w-full min-h-11 items-center justify-center rounded-lg border border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] px-4 text-sm font-medium text-[var(--ft-ink)] hover:bg-[var(--ft-surface-elevated)]"
         >
           {t.auth.backToLogin}
         </Link>
@@ -65,10 +65,10 @@ export function ForgotPasswordForm({ locale }: { locale: Locale }) {
         {t.auth.sendResetLink}
       </Button>
 
-      <p className="pt-2 text-center text-sm text-ink-muted">
+      <p className="pt-2 text-center text-sm text-[var(--ft-ink-muted)]">
         <Link
           href={`/${locale}/login`}
-          className="font-semibold text-accent-text hover:underline"
+          className="font-semibold text-[var(--ft-transfer)] hover:underline"
         >
           {t.auth.backToLogin}
         </Link>

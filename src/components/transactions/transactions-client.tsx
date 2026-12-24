@@ -83,7 +83,6 @@ export function TransactionsClient({
   const [isPending, startTransition] = useTransition();
   const submittingRef = useRef(false);
 
-  // Filters & sorting & pagination
   const [search, setSearch] = useState("");
   const [filterType, setFilterType] = useState<string>("all");
   const [filterCategory, setFilterCategory] = useState<string>("all");
@@ -96,7 +95,6 @@ export function TransactionsClient({
   );
   const [page, setPage] = useState(1);
 
-  // Modal state
   const activeAccounts = useMemo(
     () => accounts.filter((a) => a.is_active),
     [accounts]
@@ -376,13 +374,12 @@ export function TransactionsClient({
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ft-ink)]">
             {t.transactions.title}
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">{t.transactions.subtitle}</p>
+          <p className="mt-1 text-sm text-[var(--ft-ink-muted)]">{t.transactions.subtitle}</p>
         </div>
         <Button onClick={openCreate} disabled={activeAccounts.length === 0}>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -391,18 +388,17 @@ export function TransactionsClient({
       </div>
 
       {activeAccounts.length === 0 && (
-        <Card className="border-warning-soft-border bg-warning-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-sm text-warning-soft-ink">{t.accounts.emptyDesc}</p>
+        <Card className="border-[var(--ft-warning-border)] bg-[var(--ft-warning-bg)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-sm text-[var(--ft-warning)]">{t.accounts.emptyDesc}</p>
           <Link
             href={`/${locale}/accounts`}
-            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover shrink-0"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg ft-cta-mint px-4 text-sm font-semibold shrink-0"
           >
             {t.accounts.addAccount}
           </Link>
         </Card>
       )}
 
-      {/* Search & Multi-Filter Bar */}
       <Card className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 relative">
@@ -410,7 +406,7 @@ export function TransactionsClient({
               {t.common.search}
             </label>
             <Search
-              className="h-4 w-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="h-4 w-4 text-[var(--ft-ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <Input
@@ -563,7 +559,6 @@ export function TransactionsClient({
         </div>
       </Card>
 
-      {/* Transaction List / Table */}
       {transactions.length === 0 ? (
         <EmptyState
           icon={<ArrowLeftRight className="h-5 w-5" aria-hidden="true" />}
@@ -590,12 +585,11 @@ export function TransactionsClient({
           }
         />
       ) : (
-        <Card className="p-0 overflow-hidden">
-          {/* Desktop Table */}
+        <Card className="p-0 overflow-hidden" interactive={false}>
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border bg-surface-raised text-xs font-semibold text-ink-muted">
+                <tr className="border-b border-[var(--ft-border)] bg-[var(--ft-surface-alt)] text-xs font-semibold text-[var(--ft-ink-muted)]">
                   <th className="py-3 px-4">{t.common.date}</th>
                   <th className="py-3 px-4">{t.common.category} & {t.common.description}</th>
                   <th className="py-3 px-4">{t.common.account}</th>
@@ -604,7 +598,7 @@ export function TransactionsClient({
                   <th className="py-3 px-4 text-right">{t.common.actions}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border-subtle text-sm">
+              <tbody className="divide-y divide-[var(--ft-border-subtle)] text-sm">
                 {paginated.map((tx) => {
                   const cat = tx.category_id ? categoryMap.get(tx.category_id) : null;
                   const srcAcc = accountMap.get(tx.account_id);
@@ -618,11 +612,11 @@ export function TransactionsClient({
                     <tr
                       key={tx.id}
                       className={cn(
-                        "hover:bg-surface-raised transition-colors",
-                        isVoided && "opacity-60"
+                        "ft-row-interactive",
+                        isVoided && "opacity-55"
                       )}
                     >
-                      <td className="py-3.5 px-4 whitespace-nowrap text-ink-muted tabular-money">
+                      <td className="py-3.5 px-4 whitespace-nowrap text-[var(--ft-ink-muted)] tabular-money">
                         {formatDisplayDate(tx.transaction_date, locale, dateFormat)}
                       </td>
                       <td className="py-3.5 px-4">
@@ -631,10 +625,10 @@ export function TransactionsClient({
                             className={cn(
                               "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
                               tx.type === "income"
-                                ? "bg-income-soft text-income-soft-ink"
+                                ? "bg-[var(--ft-income-bg)] text-[var(--ft-income)]"
                                 : tx.type === "expense"
-                                  ? "bg-expense-soft text-expense-soft-ink"
-                                  : "bg-transfer-soft text-transfer-soft-ink"
+                                  ? "bg-[var(--ft-expense-bg)] text-[var(--ft-expense)]"
+                                  : "bg-[var(--ft-transfer-bg)] text-[var(--ft-transfer)]"
                             )}
                           >
                             {tx.type === "transfer" ? (
@@ -644,13 +638,13 @@ export function TransactionsClient({
                             )}
                           </span>
                           <div className="min-w-0">
-                            <p className={cn("font-medium text-ink", isVoided && "line-through")}>
+                            <p className={cn("font-medium text-[var(--ft-ink)]", isVoided && "line-through")}>
                               {tx.type === "transfer"
                                 ? t.transactions.types.transfer
                                 : (cat?.name ?? "-")}
                             </p>
                             {tx.description && (
-                              <p className="text-xs text-ink-muted truncate max-w-xs">
+                              <p className="text-xs text-[var(--ft-ink-muted)] truncate max-w-xs">
                                 {tx.description}
                               </p>
                             )}
@@ -658,7 +652,7 @@ export function TransactionsClient({
                               <button
                                 type="button"
                                 onClick={() => handleOpenAttachment(tx.attachment_path!)}
-                                className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-accent-text hover:underline cursor-pointer"
+                                className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[var(--ft-transfer)] hover:underline cursor-pointer"
                               >
                                 <Paperclip className="h-3 w-3" aria-hidden="true" />
                                 <span>{t.transactions.viewAttachment}</span>
@@ -667,7 +661,7 @@ export function TransactionsClient({
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-ink">
+                      <td className="py-3.5 px-4 text-[var(--ft-ink-soft)]">
                         {tx.type === "transfer"
                           ? `${srcAcc?.name ?? "-"} -> ${destAcc?.name ?? "-"}`
                           : (srcAcc?.name ?? "-")}
@@ -683,12 +677,12 @@ export function TransactionsClient({
                         className={cn(
                           "py-3.5 px-4 text-right font-semibold tabular-money whitespace-nowrap",
                           isVoided
-                            ? "text-ink-muted line-through"
+                            ? "text-[var(--ft-ink-muted)] line-through"
                             : tx.type === "income"
-                              ? "text-income-text"
+                              ? "text-[var(--ft-income)]"
                               : tx.type === "expense"
-                                ? "text-expense-text"
-                                : "text-transfer-text"
+                                ? "text-[var(--ft-expense)]"
+                                : "text-[var(--ft-transfer)]"
                         )}
                       >
                         {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
@@ -731,7 +725,7 @@ export function TransactionsClient({
                             size="sm"
                             onClick={() => setDeleteTarget(tx)}
                             aria-label={t.common.delete}
-                            className="text-expense-text hover:bg-expense-soft"
+                            className="text-[var(--ft-expense)] hover:bg-[var(--ft-expense-bg)]"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </Button>
@@ -744,8 +738,7 @@ export function TransactionsClient({
             </table>
           </div>
 
-          {/* Mobile Card List (zero horizontal overflow) */}
-          <div className="md:hidden divide-y divide-border-subtle">
+          <div className="md:hidden divide-y divide-[var(--ft-border-subtle)]">
             {paginated.map((tx) => {
               const cat = tx.category_id ? categoryMap.get(tx.category_id) : null;
               const srcAcc = accountMap.get(tx.account_id);
@@ -756,15 +749,15 @@ export function TransactionsClient({
               const isVoided = tx.status === "voided";
 
               return (
-                <div key={tx.id} className={cn("p-4 space-y-2.5", isVoided && "opacity-65")}>
+                <div key={tx.id} className={cn("p-4 space-y-2.5", isVoided && "opacity-60")}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className={cn("text-sm font-semibold text-ink", isVoided && "line-through")}>
+                      <p className={cn("text-sm font-semibold text-[var(--ft-ink)]", isVoided && "line-through")}>
                         {tx.type === "transfer"
                           ? t.transactions.types.transfer
                           : (cat?.name ?? "-")}
                       </p>
-                      <p className="text-xs text-ink-muted">
+                      <p className="text-xs text-[var(--ft-ink-muted)]">
                         {formatDisplayDate(tx.transaction_date, locale, dateFormat)} ·{" "}
                         {tx.type === "transfer"
                           ? `${srcAcc?.name ?? "-"} -> ${destAcc?.name ?? "-"}`
@@ -775,12 +768,12 @@ export function TransactionsClient({
                       className={cn(
                         "text-sm font-bold tabular-money shrink-0",
                         isVoided
-                          ? "text-ink-muted line-through"
+                          ? "text-[var(--ft-ink-muted)] line-through"
                           : tx.type === "income"
-                            ? "text-income-text"
+                            ? "text-[var(--ft-income)]"
                             : tx.type === "expense"
-                              ? "text-expense-text"
-                              : "text-transfer-text"
+                              ? "text-[var(--ft-expense)]"
+                              : "text-[var(--ft-transfer)]"
                       )}
                     >
                       {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
@@ -789,7 +782,7 @@ export function TransactionsClient({
                   </div>
 
                   {tx.description && (
-                    <p className="text-xs text-ink-muted">{tx.description}</p>
+                    <p className="text-xs text-[var(--ft-ink-muted)]">{tx.description}</p>
                   )}
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -803,7 +796,7 @@ export function TransactionsClient({
                         <button
                           type="button"
                           onClick={() => handleOpenAttachment(tx.attachment_path!)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-accent-text underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ft-transfer)] underline cursor-pointer"
                         >
                           <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{t.transactions.viewAttachment}</span>
@@ -826,7 +819,7 @@ export function TransactionsClient({
                         variant="ghost"
                         size="sm"
                         onClick={() => setDeleteTarget(tx)}
-                        className="text-expense-text hover:bg-expense-soft"
+                        className="text-[var(--ft-expense)]"
                         aria-label={t.common.delete}
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -838,10 +831,9 @@ export function TransactionsClient({
             })}
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between gap-4 border-t border-border bg-surface-raised px-4 py-3 text-sm">
-              <span className="text-ink-muted">
+            <div className="flex items-center justify-between gap-4 border-t border-[var(--ft-border)] bg-[var(--ft-surface-alt)] px-4 py-3 text-sm">
+              <span className="text-[var(--ft-ink-muted)]">
                 {t.transactions.pageOf
                   .replace("{page}", String(safePage))
                   .replace("{total}", String(totalPages))}
@@ -869,7 +861,6 @@ export function TransactionsClient({
         </Card>
       )}
 
-      {/* Add / Edit Transaction Modal */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -879,7 +870,6 @@ export function TransactionsClient({
         maxWidth="max-w-xl"
       >
         <form onSubmit={handleSave} className="space-y-4">
-          {/* Type selector */}
           <div className="grid grid-cols-3 gap-2">
             {(
               [
@@ -899,11 +889,11 @@ export function TransactionsClient({
                     "min-h-11 flex items-center justify-center gap-1.5 rounded-lg border px-2 text-sm font-medium transition-colors cursor-pointer",
                     selected
                       ? opt.id === "income"
-                        ? "border-accent bg-income-soft text-income-soft-ink"
+                        ? "border-[var(--ft-income)] bg-[var(--ft-income-bg)] text-[var(--ft-income)]"
                         : opt.id === "expense"
-                          ? "border-expense-fill bg-expense-soft text-expense-soft-ink"
-                          : "border-transfer bg-transfer-soft text-transfer-soft-ink"
-                      : "border-border bg-surface text-ink-muted hover:bg-canvas"
+                          ? "border-[var(--ft-expense)] bg-[var(--ft-expense-bg)] text-[var(--ft-expense)]"
+                          : "border-[var(--ft-transfer)] bg-[var(--ft-transfer-bg)] text-[var(--ft-transfer)]"
+                      : "border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] text-[var(--ft-ink-muted)] hover:text-[var(--ft-ink)]"
                   )}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -914,7 +904,7 @@ export function TransactionsClient({
           </div>
 
           {txType === "transfer" && (
-            <p className="rounded-lg border border-transfer-soft-border bg-transfer-soft px-3 py-2 text-xs text-transfer-soft-ink">
+            <p className="rounded-lg border border-[var(--ft-transfer-border)] bg-[var(--ft-transfer-bg)] px-3 py-2 text-xs text-[var(--ft-transfer)]">
               {t.transactions.transferNote}
             </p>
           )}
@@ -1043,7 +1033,6 @@ export function TransactionsClient({
             />
           </div>
 
-          {/* Receipt Attachment */}
           <div className="space-y-1.5">
             <FieldLabel htmlFor="tx-file">
               {t.transactions.attachment} ({t.common.optional})
@@ -1056,22 +1045,22 @@ export function TransactionsClient({
                 setSelectedFile(e.target.files?.[0] ?? null);
                 setRemoveAttachment(false);
               }}
-              className="block w-full text-sm text-ink-muted file:mr-3 file:rounded-lg file:border file:border-border-strong file:bg-surface file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-canvas"
+              className="block w-full text-sm text-[var(--ft-ink-muted)] file:mr-3 file:rounded-lg file:border file:border-[var(--ft-border-strong)] file:bg-[var(--ft-surface-alt)] file:px-3 file:py-2 file:text-sm file:font-medium file:text-[var(--ft-ink)] hover:file:bg-[var(--ft-surface-elevated)]"
             />
-            <p className="text-xs text-ink-muted">{t.transactions.attachmentHint}</p>
+            <p className="text-xs text-[var(--ft-ink-muted)]">{t.transactions.attachmentHint}</p>
             {editing?.attachment_path && !removeAttachment && !selectedFile && (
               <div className="flex items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => handleOpenAttachment(editing.attachment_path!)}
-                  className="text-xs font-medium text-accent-text underline cursor-pointer"
+                  className="text-xs font-medium text-[var(--ft-transfer)] underline cursor-pointer"
                 >
                   {t.transactions.viewAttachment}
                 </button>
                 <button
                   type="button"
                   onClick={() => setRemoveAttachment(true)}
-                  className="text-xs font-medium text-expense-text underline cursor-pointer"
+                  className="text-xs font-medium text-[var(--ft-expense)] underline cursor-pointer"
                 >
                   {t.transactions.removeAttachment}
                 </button>
@@ -1090,7 +1079,7 @@ export function TransactionsClient({
                 <option value="posted">{t.transactions.statuses.posted}</option>
                 <option value="voided">{t.transactions.statuses.voided}</option>
               </Select>
-              <p className="mt-1 text-xs text-ink-muted">{t.transactions.voidHint}</p>
+              <p className="mt-1 text-xs text-[var(--ft-ink-muted)]">{t.transactions.voidHint}</p>
             </div>
           )}
 

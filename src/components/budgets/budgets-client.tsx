@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteBudgetAction, saveBudgetAction } from "@/actions/ledger";
+import { BudgetRadialRing } from "@/components/charts/finance-charts";
 import {
   Badge,
   Button,
@@ -173,10 +174,10 @@ export function BudgetsClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ft-ink)]">
             {t.budgets.title}
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">{t.budgets.subtitle}</p>
+          <p className="mt-1 text-sm text-[var(--ft-ink-muted)]">{t.budgets.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -184,7 +185,7 @@ export function BudgetsClient({
         </Button>
       </div>
 
-      <p className="rounded-xl border border-border bg-surface-raised px-4 py-3 text-xs text-ink-muted">
+      <p className="rounded-xl border border-[var(--ft-border)] bg-[var(--ft-surface-alt)] px-4 py-3 text-xs text-[var(--ft-ink-muted)]">
         {t.budgets.exclusionNote}
       </p>
 
@@ -223,24 +224,31 @@ export function BudgetsClient({
             return (
               <Card key={item.budgetId} className="space-y-4">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold text-ink truncate">
-                        {item.categoryName ?? t.budgets.allExpenses}
-                      </h2>
-                      <Badge tone={tone}>
-                        {item.status === "safe" ? (
-                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                        <span>{statusText}</span>
-                      </Badge>
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <BudgetRadialRing
+                      percent={item.percentUsed}
+                      status={item.status}
+                      size={66}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-base font-semibold text-[var(--ft-ink)] truncate">
+                          {item.categoryName ?? t.budgets.allExpenses}
+                        </h2>
+                        <Badge tone={tone}>
+                          {item.status === "safe" ? (
+                            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                          <span>{statusText}</span>
+                        </Badge>
+                      </div>
+                      <p className="mt-1 text-xs text-[var(--ft-ink-muted)]">
+                        {formatDisplayDate(item.startDate, locale, dateFormat)} -{" "}
+                        {formatDisplayDate(item.endDate, locale, dateFormat)}
+                      </p>
                     </div>
-                    <p className="mt-1 text-xs text-ink-muted">
-                      {formatDisplayDate(item.startDate, locale, dateFormat)} -{" "}
-                      {formatDisplayDate(item.endDate, locale, dateFormat)}
-                    </p>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     <Button
@@ -256,49 +264,52 @@ export function BudgetsClient({
                       size="sm"
                       onClick={() => setDeleteTarget(item)}
                       aria-label={t.common.delete}
-                      className="text-expense-text hover:bg-expense-soft"
+                      className="text-[var(--ft-expense)] hover:bg-[var(--ft-expense-bg)]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </div>
                 </div>
 
-                {/* Progress Bar */}
                 <div className="space-y-2">
-                  <div className="h-2.5 w-full rounded-full bg-border-subtle overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[var(--ft-surface-elevated)] overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${
-                        item.status === "exceeded"
-                          ? "bg-expense-bar"
-                          : item.status === "warning"
-                            ? "bg-warning-bar"
-                            : "bg-income-bar"
-                      }`}
-                      style={{ width: `${barWidth}%` }}
+                      className="h-full rounded-full transition-all duration-700 ease-out"
+                      style={{
+                        width: `${barWidth}%`,
+                        background:
+                          item.status === "exceeded"
+                            ? "var(--ft-expense)"
+                            : item.status === "warning"
+                              ? "var(--ft-warning)"
+                              : "linear-gradient(90deg, #2EE5A8, #38BDF8)",
+                      }}
                     />
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
-                      <p className="text-ink-muted">{t.budgets.spent}</p>
-                      <p className="font-semibold tabular-money text-ink">
+                      <p className="text-[var(--ft-ink-muted)]">{t.budgets.spent}</p>
+                      <p className="font-semibold tabular-money text-[var(--ft-ink)]">
                         {formatMoney(spentMinor, currency, locale)}
                       </p>
                     </div>
                     <div className="text-center">
-                      <p className="text-ink-muted">{t.budgets.budgetLimit}</p>
-                      <p className="font-semibold tabular-money text-ink">
+                      <p className="text-[var(--ft-ink-muted)]">{t.budgets.budgetLimit}</p>
+                      <p className="font-semibold tabular-money text-[var(--ft-ink)]">
                         {formatMoney(budgetMinor, currency, locale)}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-ink-muted">
+                      <p className="text-[var(--ft-ink-muted)]">
                         {remainingMinor < BigInt(0)
                           ? t.budgets.exceededBy
                           : t.budgets.remaining}
                       </p>
                       <p
                         className={`font-semibold tabular-money ${
-                          remainingMinor < BigInt(0) ? "text-expense-text" : "text-income-text"
+                          remainingMinor < BigInt(0)
+                            ? "text-[var(--ft-expense)]"
+                            : "text-[var(--ft-income)]"
                         }`}
                       >
                         {formatMoney(
@@ -309,9 +320,6 @@ export function BudgetsClient({
                       </p>
                     </div>
                   </div>
-                  <p className="text-xs font-medium text-ink-muted text-right tabular-money">
-                    {item.percentUsed.toFixed(1)}%
-                  </p>
                 </div>
               </Card>
             );
@@ -319,7 +327,6 @@ export function BudgetsClient({
         </div>
       )}
 
-      {/* Create / Edit Modal */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}

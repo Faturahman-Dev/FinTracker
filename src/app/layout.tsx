@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { PwaRegister } from "@/components/layout/pwa-register";
-import { ThemeProvider } from "@/components/theme/theme-provider";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import {
+  ThemeProvider,
+  type ThemePreference,
+} from "@/components/theme/theme-provider";
+import { ScrollProgressBar } from "@/components/ui/motion-primitives";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jakarta",
   display: "swap",
 });
@@ -26,7 +30,7 @@ export const metadata: Metadata = {
   applicationName: "FinTracker",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
     title: "FinTracker",
   },
   icons: {
@@ -41,28 +45,38 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#115E3F",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#07111F" },
+    { media: "(prefers-color-scheme: light)", color: "#F3F7FC" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const rawTheme = cookieStore.get("fintracker_theme")?.value;
+  const initialPreference: ThemePreference =
+    rawTheme === "light" || rawTheme === "dark" || rawTheme === "system"
+      ? rawTheme
+      : "dark";
+  const initialResolved = initialPreference === "light" ? "light" : "dark";
+
   return (
     <html
       lang="id"
+      data-theme={initialResolved}
       className={`${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
-      <body className="min-h-dvh bg-canvas text-ink antialiased transition-colors duration-150">
-        <ThemeProvider>
+      <body className="min-h-dvh bg-[var(--ft-canvas)] text-[var(--ft-ink)] antialiased">
+        <ThemeProvider initialPreference={initialPreference}>
           <PwaRegister />
+          <ScrollProgressBar />
           {children}
         </ThemeProvider>
       </body>

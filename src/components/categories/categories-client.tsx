@@ -159,10 +159,10 @@ export function CategoriesClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ft-ink)]">
             {t.categories.title}
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">{t.categories.subtitle}</p>
+          <p className="mt-1 text-sm text-[var(--ft-ink-muted)]">{t.categories.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -170,12 +170,11 @@ export function CategoriesClient({
         </Button>
       </div>
 
-      {/* Tabs & Archive Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label={t.categories.title}
-          className="inline-flex rounded-lg border border-border bg-surface p-1 self-start"
+          className="inline-flex rounded-lg border border-[var(--ft-border-strong)] bg-[var(--ft-surface)] p-1 self-start"
         >
           {(["expense", "income"] as const).map((tab) => (
             <button
@@ -187,8 +186,8 @@ export function CategoriesClient({
               className={cn(
                 "min-h-10 rounded-md px-4 text-sm font-medium transition-colors cursor-pointer",
                 activeTab === tab
-                  ? "bg-accent text-white"
-                  : "text-ink-muted hover:text-ink"
+                  ? "ft-cta-mint font-semibold"
+                  : "text-[var(--ft-ink-muted)] hover:text-[var(--ft-ink)]"
               )}
             >
               {tab === "expense" ? t.categories.expenseTab : t.categories.incomeTab}
@@ -196,12 +195,12 @@ export function CategoriesClient({
           ))}
         </div>
 
-        <label className="inline-flex items-center gap-2 text-sm text-ink-muted cursor-pointer select-none min-h-10">
+        <label className="inline-flex items-center gap-2 text-sm text-[var(--ft-ink-muted)] cursor-pointer select-none min-h-10">
           <input
             type="checkbox"
             checked={showArchived}
             onChange={(e) => setShowArchived(e.target.checked)}
-            className="h-4 w-4 rounded border-border-strong accent-accent"
+            className="h-4 w-4 rounded border-[var(--ft-border-strong)] accent-[#10B981]"
           />
           <span>{t.categories.showArchived}</span>
         </label>
@@ -226,7 +225,7 @@ export function CategoriesClient({
               key={row.category.id}
               className={cn(
                 "flex flex-col justify-between gap-4",
-                row.category.is_archived && "opacity-75 bg-surface-raised"
+                row.category.is_archived && "opacity-65 bg-[var(--ft-surface-alt)]"
               )}
             >
               <div className="flex items-start justify-between gap-3">
@@ -235,17 +234,17 @@ export function CategoriesClient({
                     className={cn(
                       "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                       row.category.type === "income"
-                        ? "bg-income-soft text-income-soft-ink"
-                        : "bg-expense-soft text-expense-soft-ink"
+                        ? "bg-[var(--ft-income-bg)] text-[var(--ft-income)]"
+                        : "bg-[var(--ft-expense-bg)] text-[var(--ft-expense)]"
                     )}
                   >
                     <CategoryIcon name={row.category.icon} className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-sm font-semibold text-ink truncate">
+                    <h2 className="text-sm font-semibold text-[var(--ft-ink)] truncate">
                       {row.category.name}
                     </h2>
-                    <p className="text-xs text-ink-muted">
+                    <p className="text-xs text-[var(--ft-ink-muted)]">
                       {row.transactionCount} {t.categories.transactionCount.toLowerCase()}
                     </p>
                   </div>
@@ -255,10 +254,10 @@ export function CategoriesClient({
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-border">
+              <div className="flex items-center justify-between pt-3 border-t border-[var(--ft-border)]">
                 <div>
-                  <p className="text-[11px] text-ink-muted">{t.categories.totalRecorded}</p>
-                  <p className="text-sm font-semibold tabular-money text-ink">
+                  <p className="text-[11px] text-[var(--ft-ink-muted)]">{t.categories.totalRecorded}</p>
+                  <p className="text-sm font-semibold tabular-money text-[var(--ft-ink)]">
                     {formatMoney(BigInt(row.postedTotalMinor), currency, locale)}
                   </p>
                 </div>
@@ -294,7 +293,7 @@ export function CategoriesClient({
                       size="sm"
                       onClick={() => setDeleteTarget(row)}
                       aria-label={`${t.common.delete} ${row.category.name}`}
-                      className="text-expense-text hover:bg-expense-soft"
+                      className="text-[var(--ft-expense)] hover:bg-[var(--ft-expense-bg)]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </Button>
@@ -306,7 +305,6 @@ export function CategoriesClient({
         </div>
       )}
 
-      {/* Create / Edit Modal */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -321,7 +319,11 @@ export function CategoriesClient({
               id="cat-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={locale === "en" ? "e.g. Groceries, Consulting" : "Contoh: Bahan Baku, Jasa Konsultasi"}
+              placeholder={
+                locale === "en"
+                  ? "e.g. Groceries, Consulting"
+                  : "Contoh: Bahan Baku, Jasa Konsultasi"
+              }
               required
             />
           </div>
@@ -353,8 +355,8 @@ export function CategoriesClient({
                   className={cn(
                     "min-h-11 flex items-center justify-center rounded-lg border transition-colors cursor-pointer",
                     icon === opt.id
-                      ? "border-accent bg-accent-soft text-accent-soft-ink"
-                      : "border-border bg-surface text-ink-muted hover:bg-canvas"
+                      ? "border-[var(--ft-income)] bg-[var(--ft-income-bg)] text-[var(--ft-income)]"
+                      : "border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] text-[var(--ft-ink-muted)] hover:bg-[var(--ft-surface-elevated)] hover:text-[var(--ft-ink)]"
                   )}
                 >
                   <CategoryIcon name={opt.id} className="h-4 w-4" />

@@ -84,18 +84,18 @@ export function OnboardingClient({
   return (
     <div className="space-y-6">
       {pendingInvites.length > 0 && (
-        <Card className="space-y-3 border-accent-soft-border bg-accent-card">
-          <h2 className="text-base font-semibold text-accent-soft-ink">
+        <Card className="space-y-3 border-[var(--ft-income-border)] bg-[var(--ft-income-bg)]">
+          <h2 className="text-base font-semibold text-[var(--ft-income)]">
             {t.onboarding.pendingInvitesTitle}
           </h2>
           <div className="space-y-2.5">
             {pendingInvites.map((inv) => (
               <div
                 key={inv.invitation_id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-[var(--ft-border)] bg-[var(--ft-surface)] p-3.5"
               >
                 <div>
-                  <p className="text-sm font-semibold text-ink">
+                  <p className="text-sm font-semibold text-[var(--ft-ink)]">
                     {inv.workspace_name}
                   </p>
                   <div className="mt-1 flex items-center gap-2">
@@ -128,7 +128,11 @@ export function OnboardingClient({
               id="ob-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={locale === "en" ? "e.g. Personal Finance or My Shop" : "Contoh: Keuangan Pribadi atau Toko Saya"}
+              placeholder={
+                locale === "en"
+                  ? "e.g. Personal Finance or My Shop"
+                  : "Contoh: Keuangan Pribadi atau Toko Saya"
+              }
               required
             />
           </div>
@@ -176,8 +180,8 @@ export function OnboardingClient({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-border space-y-4">
-            <h2 className="text-sm font-semibold text-ink">
+          <div className="pt-4 border-t border-[var(--ft-border)] space-y-4">
+            <h2 className="text-sm font-semibold text-[var(--ft-ink)]">
               {t.onboarding.initialAccountSection}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

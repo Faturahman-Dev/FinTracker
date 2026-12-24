@@ -67,7 +67,7 @@ export async function handleRequest(request: NextRequest): Promise<NextResponse>
       cookieLocale && SUPPORTED_LOCALES.includes(cookieLocale as "id" | "en")
         ? cookieLocale
         : DEFAULT_LOCALE;
-    const targetPath = pathname === "/" ? `/${preferred}/dashboard` : `/${preferred}${pathname}`;
+    const targetPath = pathname === "/" ? `/${preferred}` : `/${preferred}${pathname}`;
     const url = request.nextUrl.clone();
     url.pathname = targetPath;
     url.search = search;
@@ -117,9 +117,12 @@ export async function handleRequest(request: NextRequest): Promise<NextResponse>
   }
 
   if (rest === "/") {
-    const target = request.nextUrl.clone();
-    target.pathname = user ? `/${locale}/dashboard` : `/${locale}/login`;
-    return NextResponse.redirect(target);
+    if (user) {
+      const target = request.nextUrl.clone();
+      target.pathname = `/${locale}/dashboard`;
+      return NextResponse.redirect(target);
+    }
+    return response;
   }
 
   if (!user && isProtectedPath(rest)) {

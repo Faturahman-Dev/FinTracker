@@ -2,8 +2,8 @@
 
 import React from "react";
 import {
-  Bar,
-  BarChart,
+  Area,
+  AreaChart,
   CartesianGrid,
   Cell,
   Legend,
@@ -30,26 +30,26 @@ export interface ChartCategoryDatum {
   percentage: number;
 }
 
-const LIGHT_CATEGORY_COLORS = [
-  "#115E3F",
-  "#B42318",
-  "#1D4ED8",
-  "#9A3412",
-  "#4B5563",
-  "#0F766E",
-  "#7C2D12",
-  "#3730A3",
-];
-
-const DARK_CATEGORY_COLORS = [
-  "#34B87E",
-  "#EF645B",
-  "#60A5FA",
-  "#F59E0B",
-  "#9CA3AF",
+const DARK_COLORS = [
+  "#2EE5A8",
+  "#38BDF8",
+  "#FF7B89",
+  "#FBBF24",
+  "#818CF8",
   "#2DD4BF",
   "#FB923C",
-  "#818CF8",
+  "#60A5FA",
+];
+
+const LIGHT_COLORS = [
+  "#0A7355",
+  "#0369A1",
+  "#C81E3A",
+  "#B45309",
+  "#4F46E5",
+  "#0F766E",
+  "#C2410C",
+  "#1D4ED8",
 ];
 
 function formatCompactAxis(val: number, locale: Locale): string {
@@ -81,9 +81,20 @@ export function CashflowBarChart({
   expenseLabel: string;
   emptyLabel: string;
 }) {
+  const { resolvedTheme } = useTheme();
+  const isLight = resolvedTheme === "light";
+
+  const incomeColor = isLight ? "#0A7355" : "#2EE5A8";
+  const expenseColor = isLight ? "#0369A1" : "#38BDF8";
+  const gridColor = isLight ? "#DCE6F2" : "#1E324B";
+  const tickColor = isLight ? "#475569" : "#94A3B8";
+  const tooltipBg = isLight ? "#FFFFFF" : "#0A1525";
+  const tooltipBorder = isLight ? "#D6E1EE" : "#29405E";
+  const tooltipText = isLight ? "#0B172A" : "#F8FAFC";
+
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border bg-surface-raised px-4 text-center text-sm text-ink-muted">
+      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] px-4 text-center text-sm text-[var(--ft-ink-muted)]">
         {emptyLabel}
       </div>
     );
@@ -92,52 +103,67 @@ export function CashflowBarChart({
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
+        <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 4 }}>
+          <defs>
+            <linearGradient id="ftIncomeFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={incomeColor} stopOpacity={0.32} />
+              <stop offset="95%" stopColor={incomeColor} stopOpacity={0.02} />
+            </linearGradient>
+            <linearGradient id="ftExpenseFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={expenseColor} stopOpacity={0.26} />
+              <stop offset="95%" stopColor={expenseColor} stopOpacity={0.02} />
+            </linearGradient>
+          </defs>
+          <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 12, fill: "var(--chart-axis)" }}
-            axisLine={{ stroke: "var(--chart-axis-line)" }}
+            tick={{ fontSize: 12, fill: tickColor }}
+            axisLine={{ stroke: gridColor }}
             tickLine={false}
           />
           <YAxis
             tickFormatter={(v) => formatCompactAxis(Number(v), locale)}
-            tick={{ fontSize: 12, fill: "var(--chart-axis)" }}
+            tick={{ fontSize: 12, fill: tickColor }}
             axisLine={false}
             tickLine={false}
-            width={54}
+            width={56}
           />
           <Tooltip
-            cursor={{ fill: "var(--surface-subtle)", opacity: 0.6 }}
             formatter={(value: number | string) =>
               formatMoney(parseDecimalToMinor(Number(value)), currency, locale)
             }
             contentStyle={{
-              backgroundColor: "var(--surface)",
-              border: "1px solid var(--border)",
-              borderRadius: "8px",
+              backgroundColor: tooltipBg,
+              border: `1px solid ${tooltipBorder}`,
+              borderRadius: "10px",
               fontSize: "12px",
-              color: "var(--ink)",
+              color: tooltipText,
             }}
-            itemStyle={{ color: "var(--ink)" }}
-            labelStyle={{ color: "var(--ink-muted)" }}
+            itemStyle={{ color: tooltipText }}
+            labelStyle={{ color: tickColor, marginBottom: 4 }}
           />
-          <Legend wrapperStyle={{ fontSize: "12px", color: "var(--ink)" }} />
-          <Bar
+          <Legend wrapperStyle={{ fontSize: "12px", color: tickColor }} />
+          <Area
+            type="monotone"
             dataKey="income"
             name={incomeLabel}
-            fill="var(--income-bar)"
-            radius={[4, 4, 0, 0]}
-            maxBarSize={36}
+            stroke={incomeColor}
+            strokeWidth={2.5}
+            fill="url(#ftIncomeFill)"
+            dot={{ r: 3.5, fill: incomeColor, strokeWidth: 0 }}
+            activeDot={{ r: 5.5, fill: incomeColor, stroke: tooltipBg, strokeWidth: 2 }}
           />
-          <Bar
+          <Area
+            type="monotone"
             dataKey="expense"
             name={expenseLabel}
-            fill="var(--expense-bar)"
-            radius={[4, 4, 0, 0]}
-            maxBarSize={36}
+            stroke={expenseColor}
+            strokeWidth={2.5}
+            fill="url(#ftExpenseFill)"
+            dot={{ r: 3.5, fill: expenseColor, strokeWidth: 0 }}
+            activeDot={{ r: 5.5, fill: expenseColor, stroke: tooltipBg, strokeWidth: 2 }}
           />
-        </BarChart>
+        </AreaChart>
       </ResponsiveContainer>
     </div>
   );
@@ -155,12 +181,16 @@ export function CategoryExpenseChart({
   emptyLabel: string;
 }) {
   const { resolvedTheme } = useTheme();
-  const palette =
-    resolvedTheme === "dark" ? DARK_CATEGORY_COLORS : LIGHT_CATEGORY_COLORS;
+  const isLight = resolvedTheme === "light";
+  const palette = isLight ? LIGHT_COLORS : DARK_COLORS;
+  const strokeBg = isLight ? "#FFFFFF" : "#0E1A2B";
+  const tooltipBg = isLight ? "#FFFFFF" : "#0A1525";
+  const tooltipBorder = isLight ? "#D6E1EE" : "#29405E";
+  const tooltipText = isLight ? "#0B172A" : "#F8FAFC";
 
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border bg-surface-raised px-4 text-center text-sm text-ink-muted">
+      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] px-4 text-center text-sm text-[var(--ft-ink-muted)]">
         {emptyLabel}
       </div>
     );
@@ -177,15 +207,15 @@ export function CategoryExpenseChart({
               nameKey="name"
               cx="50%"
               cy="50%"
-              innerRadius={48}
+              innerRadius={50}
               outerRadius={82}
-              paddingAngle={2}
+              paddingAngle={3}
             >
               {data.map((entry, idx) => (
                 <Cell
                   key={entry.name}
                   fill={palette[idx % palette.length]}
-                  stroke="var(--surface)"
+                  stroke={strokeBg}
                   strokeWidth={2}
                 />
               ))}
@@ -195,13 +225,13 @@ export function CategoryExpenseChart({
                 formatMoney(parseDecimalToMinor(Number(value)), currency, locale)
               }
               contentStyle={{
-                backgroundColor: "var(--surface)",
-                border: "1px solid var(--border)",
-                borderRadius: "8px",
+                backgroundColor: tooltipBg,
+                border: `1px solid ${tooltipBorder}`,
+                borderRadius: "10px",
                 fontSize: "12px",
-                color: "var(--ink)",
+                color: tooltipText,
               }}
-              itemStyle={{ color: "var(--ink)" }}
+              itemStyle={{ color: tooltipText }}
             />
           </PieChart>
         </ResponsiveContainer>
@@ -209,28 +239,89 @@ export function CategoryExpenseChart({
 
       <ul className="space-y-2.5">
         {data.slice(0, 6).map((item, idx) => (
-          <li key={item.name} className="flex items-center justify-between gap-2 text-sm">
+          <li
+            key={item.name}
+            className="ft-row-interactive flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-sm"
+          >
             <span className="flex items-center gap-2 min-w-0">
               <span
                 className="h-2.5 w-2.5 rounded-sm shrink-0"
-                style={{
-                  backgroundColor: palette[idx % palette.length],
-                }}
+                style={{ backgroundColor: palette[idx % palette.length] }}
                 aria-hidden="true"
               />
-              <span className="truncate text-ink">{item.name}</span>
+              <span className="truncate text-[var(--ft-ink-soft)]">{item.name}</span>
             </span>
             <span className="shrink-0 text-right tabular-money">
-              <span className="font-semibold text-ink">
+              <span className="font-semibold text-[var(--ft-ink)]">
                 {formatMoney(parseDecimalToMinor(item.value), currency, locale)}
               </span>
-              <span className="ml-1.5 text-xs text-ink-muted">
+              <span className="ml-1.5 text-xs text-[var(--ft-ink-muted)]">
                 ({item.percentage.toFixed(1)}%)
               </span>
             </span>
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/**
+ * Animated circular radial progress ring with smooth draw-in and hover lift.
+ */
+export function BudgetRadialRing({
+  percent,
+  status,
+  size = 72,
+}: {
+  percent: number;
+  status: "safe" | "warning" | "exceeded";
+  size?: number;
+}) {
+  const clamped = Math.min(100, Math.max(0, percent));
+  const strokeWidth = 6;
+  const r = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * r;
+  const offset = circumference - (clamped / 100) * circumference;
+
+  const strokeColor =
+    status === "exceeded"
+      ? "var(--ft-expense)"
+      : status === "warning"
+        ? "var(--ft-warning)"
+        : "var(--ft-income)";
+
+  return (
+    <div
+      className="relative inline-flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105"
+      style={{ width: size, height: size }}
+    >
+      <svg className="-rotate-90" width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--ft-ring-track)"
+          strokeWidth={strokeWidth}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          style={{ "--ring-circumference": circumference } as React.CSSProperties}
+          className="ft-ring-progress transition-[stroke-dashoffset] duration-500 ease-out"
+        />
+      </svg>
+      <span className="absolute text-xs font-bold tabular-money text-[var(--ft-ink)]">
+        {Math.round(percent)}%
+      </span>
     </div>
   );
 }

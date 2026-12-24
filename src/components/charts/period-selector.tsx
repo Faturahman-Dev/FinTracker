@@ -79,10 +79,10 @@ export function PeriodSelector({
               onClick={() => selectPreset(preset)}
               aria-pressed={active}
               className={cn(
-                "min-h-10 rounded-lg border px-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer",
+                "ft-btn min-h-10 rounded-lg border px-3 text-xs sm:text-sm font-medium cursor-pointer",
                 active
-                  ? "border-accent bg-accent text-white"
-                  : "border-border bg-surface text-ink-secondary hover:bg-surface-subtle"
+                  ? "border-transparent ft-cta-mint font-semibold"
+                  : "border-[var(--ft-border-strong)] bg-[var(--ft-surface)] text-[var(--ft-ink-soft)] hover:bg-[var(--ft-surface-elevated)] hover:text-[var(--ft-ink)]"
               )}
             >
               {t.periods[preset]}
@@ -94,12 +94,12 @@ export function PeriodSelector({
       {showCustom && (
         <form
           onSubmit={applyCustom}
-          className="flex flex-col sm:flex-row sm:items-end gap-2.5 rounded-xl border border-border bg-surface p-3"
+          className="flex flex-col sm:flex-row sm:items-end gap-2.5 rounded-xl border border-[var(--ft-border)] bg-[var(--ft-surface)] p-3"
         >
           <div className="flex-1">
             <label
               htmlFor="period-from"
-              className="block text-xs font-medium text-ink-muted mb-1"
+              className="block text-xs font-medium text-[var(--ft-ink-muted)] mb-1"
             >
               {t.periods.from}
             </label>
@@ -114,7 +114,7 @@ export function PeriodSelector({
           <div className="flex-1">
             <label
               htmlFor="period-to"
-              className="block text-xs font-medium text-ink-muted mb-1"
+              className="block text-xs font-medium text-[var(--ft-ink-muted)] mb-1"
             >
               {t.periods.to}
             </label>

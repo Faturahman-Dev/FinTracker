@@ -168,10 +168,10 @@ export function AccountsClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ft-ink)]">
             {t.accounts.title}
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">{t.accounts.subtitle}</p>
+          <p className="mt-1 text-sm text-[var(--ft-ink-muted)]">{t.accounts.subtitle}</p>
         </div>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -179,15 +179,14 @@ export function AccountsClient({
         </Button>
       </div>
 
-      {/* Combined Active Balance Banner */}
-      <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-raised">
+      <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--ft-surface-alt)] border-[var(--ft-border-strong)]">
         <div>
-          <p className="text-xs font-medium text-ink-muted">{t.dashboard.totalBalance}</p>
-          <p className="mt-1 text-2xl sm:text-3xl font-bold tabular-money text-ink">
+          <p className="text-xs font-medium text-[var(--ft-ink-muted)]">{t.dashboard.totalBalance}</p>
+          <p className="mt-1 text-2xl sm:text-3xl font-extrabold tabular-money text-[var(--ft-income)]">
             {formatMoney(totalActiveBalance, currency, locale)}
           </p>
         </div>
-        <p className="text-xs text-ink-muted max-w-md leading-relaxed">
+        <p className="text-xs text-[var(--ft-ink-muted)] max-w-md leading-relaxed">
           {t.accounts.formulaNote}
         </p>
       </Card>
@@ -213,29 +212,31 @@ export function AccountsClient({
               <Card
                 key={row.account.id}
                 className={
-                  row.account.is_active ? "flex flex-col justify-between gap-4" : "flex flex-col justify-between gap-4 opacity-75 bg-surface-raised"
+                  row.account.is_active
+                    ? "flex flex-col justify-between gap-4"
+                    : "flex flex-col justify-between gap-4 opacity-65 bg-[var(--ft-surface-alt)]"
                 }
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold text-ink truncate">
+                      <h2 className="text-base font-semibold text-[var(--ft-ink)] truncate">
                         {row.account.name}
                       </h2>
                       <Badge tone={row.account.is_active ? "income" : "neutral"}>
                         {row.account.is_active ? t.common.active : t.common.inactive}
                       </Badge>
                     </div>
-                    <p className="mt-0.5 text-xs text-ink-muted">
+                    <p className="mt-0.5 text-xs text-[var(--ft-ink-muted)]">
                       {t.accounts.types[row.account.type]} · {row.transactionCount}{" "}
                       {locale === "en" ? "transactions" : "transaksi"}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-xs text-ink-muted">{t.accounts.currentBalance}</p>
+                    <p className="text-xs text-[var(--ft-ink-muted)]">{t.accounts.currentBalance}</p>
                     <p
                       className={`text-lg font-bold tabular-money ${
-                        currentMinor < BigInt(0) ? "text-expense-text" : "text-ink"
+                        currentMinor < BigInt(0) ? "text-[var(--ft-expense)]" : "text-[var(--ft-ink)]"
                       }`}
                     >
                       {formatMoney(currentMinor, currency, locale)}
@@ -243,19 +244,15 @@ export function AccountsClient({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border text-xs text-ink-muted">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--ft-border)] text-xs text-[var(--ft-ink-muted)]">
                   <span>
                     {t.accounts.openingBalance}:{" "}
-                    <strong className="tabular-money text-ink">
+                    <strong className="tabular-money text-[var(--ft-ink)]">
                       {formatMoney(openingMinor, currency, locale)}
                     </strong>
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => openEdit(row)}
-                    >
+                    <Button variant="outline" size="sm" onClick={() => openEdit(row)}>
                       <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t.common.edit}</span>
                     </Button>
@@ -278,7 +275,7 @@ export function AccountsClient({
                         size="sm"
                         onClick={() => setDeleteTarget(row)}
                         aria-label={`${t.common.delete} ${row.account.name}`}
-                        className="text-expense-text hover:bg-expense-soft"
+                        className="text-[var(--ft-expense)] hover:bg-[var(--ft-expense-bg)]"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
@@ -291,7 +288,6 @@ export function AccountsClient({
         </div>
       )}
 
-      {/* Create / Edit Modal */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -306,7 +302,11 @@ export function AccountsClient({
               id="acc-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={locale === "en" ? "e.g. BCA Business, Cash, GoPay" : "Contoh: Bank BCA, Kas Tunai, GoPay"}
+              placeholder={
+                locale === "en"
+                  ? "e.g. BCA Business, Cash, GoPay"
+                  : "Contoh: Bank BCA, Kas Tunai, GoPay"
+              }
               required
             />
           </div>

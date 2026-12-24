@@ -41,7 +41,7 @@ export function LoginForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {resetSuccess && (
-        <div className="rounded-lg border border-accent-soft-border bg-accent-soft p-3 text-sm text-accent-soft-ink">
+        <div className="rounded-lg border border-[var(--ft-income-border)] bg-[var(--ft-income-bg)] p-3 text-sm text-[var(--ft-income)]">
           {t.auth.passwordUpdated}
         </div>
       )}
@@ -65,13 +65,13 @@ export function LoginForm({
 
       <div>
         <div className="flex items-center justify-between mb-1.5">
-          <label htmlFor="login-password" className="text-sm font-medium text-ink">
+          <label htmlFor="login-password" className="text-sm font-medium text-[var(--ft-ink-soft)]">
             {t.auth.password}
-            <span className="text-expense-text ml-0.5">*</span>
+            <span className="text-[var(--ft-expense)] ml-0.5">*</span>
           </label>
           <Link
             href={`/${locale}/forgot-password`}
-            className="text-xs font-medium text-accent-text hover:underline"
+            className="text-xs font-medium text-[var(--ft-transfer)] hover:underline"
           >
             {t.auth.forgotPasswordLink}
           </Link>
@@ -90,11 +90,11 @@ export function LoginForm({
         {t.auth.signIn}
       </Button>
 
-      <p className="pt-2 text-center text-sm text-ink-muted">
+      <p className="pt-2 text-center text-sm text-[var(--ft-ink-muted)]">
         {t.auth.noAccount}{" "}
         <Link
           href={`/${locale}/register`}
-          className="font-semibold text-accent-text hover:underline"
+          className="font-semibold text-[var(--ft-income)] hover:underline"
         >
           {t.auth.signUp}
         </Link>

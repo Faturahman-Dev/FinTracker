@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local raw design reference folder (optimized assets live in public/brand/)
+Referense UI for FinTracker/

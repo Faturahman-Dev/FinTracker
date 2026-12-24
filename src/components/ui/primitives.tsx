@@ -4,7 +4,7 @@ import React, { useEffect, useId } from "react";
 import { AlertCircle, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger";
+type ButtonVariant = "primary" | "cobalt" | "secondary" | "outline" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -15,15 +15,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-white hover:bg-accent-hover border border-transparent disabled:opacity-55",
+    "ft-cta-mint font-semibold border border-transparent disabled:opacity-55",
+  cobalt:
+    "ft-cta-cobalt font-semibold border border-transparent disabled:opacity-55",
   secondary:
-    "bg-surface-subtle text-ink hover:bg-surface-subtle-hover border border-border disabled:opacity-55",
+    "ft-btn bg-[var(--ft-surface-elevated)] text-[var(--ft-ink)] hover:border-[var(--ft-transfer)] border border-[var(--ft-border)] disabled:opacity-55",
   outline:
-    "bg-surface text-ink hover:bg-canvas border border-border-strong disabled:opacity-55",
+    "ft-btn bg-[var(--ft-surface)] text-[var(--ft-ink)] hover:bg-[var(--ft-surface-elevated)] border border-[var(--ft-border-strong)] disabled:opacity-55",
   ghost:
-    "bg-transparent text-ink hover:bg-surface-subtle border border-transparent disabled:opacity-55",
+    "ft-btn bg-transparent text-[var(--ft-ink-soft)] hover:bg-[var(--ft-surface-elevated)] hover:text-[var(--ft-ink)] border border-transparent disabled:opacity-55",
   danger:
-    "bg-expense-fill text-white hover:bg-expense-fill-hover border border-transparent disabled:opacity-55",
+    "ft-btn bg-[#DC2626] text-white hover:bg-[#B91C1C] border border-transparent disabled:opacity-55",
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
@@ -47,7 +49,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors cursor-pointer disabled:cursor-not-allowed",
+        "inline-flex items-center justify-center gap-2 rounded-lg font-medium cursor-pointer disabled:cursor-not-allowed",
         BUTTON_VARIANTS[variant],
         BUTTON_SIZES[size],
         className
@@ -67,7 +69,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "w-full min-h-11 rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent-text disabled:bg-surface-subtle disabled:text-ink-muted",
+        "w-full min-h-11 rounded-lg border border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] px-3 py-2 text-sm text-[var(--ft-ink)] placeholder:text-[var(--ft-placeholder)] transition-colors focus:border-[var(--ft-income)] disabled:opacity-65",
         className
       )}
       {...props}
@@ -82,7 +84,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent-text disabled:bg-surface-subtle disabled:text-ink-muted",
+        "w-full rounded-lg border border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] px-3 py-2 text-sm text-[var(--ft-ink)] placeholder:text-[var(--ft-placeholder)] transition-colors focus:border-[var(--ft-income)] disabled:opacity-65",
         className
       )}
       {...props}
@@ -98,7 +100,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "w-full min-h-11 rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm text-ink transition-colors focus:border-accent-text disabled:bg-surface-subtle disabled:text-ink-muted",
+        "w-full min-h-11 rounded-lg border border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] px-3 py-2 text-sm text-[var(--ft-ink)] transition-colors focus:border-[var(--ft-income)] disabled:opacity-65",
         className
       )}
       {...props}
@@ -122,11 +124,11 @@ export function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className={cn("block text-sm font-medium text-ink mb-1.5", className)}
+      className={cn("block text-sm font-medium text-[var(--ft-ink-soft)] mb-1.5", className)}
     >
       {children}
       {required && (
-        <span className="text-expense-text ml-0.5" aria-hidden="true">
+        <span className="text-[var(--ft-expense)] ml-0.5" aria-hidden="true">
           *
         </span>
       )}
@@ -137,7 +139,7 @@ export function FieldLabel({
 export function FieldError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="mt-1.5 text-xs font-medium text-expense-text">
+    <p role="alert" className="mt-1.5 text-xs font-medium text-[var(--ft-expense)]">
       {message}
     </p>
   );
@@ -145,15 +147,18 @@ export function FieldError({ message }: { message?: string | null }) {
 
 export function Card({
   className,
+  interactive = true,
   children,
 }: {
   className?: string;
+  interactive?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-surface p-5 print-clean-card transition-colors",
+        "rounded-xl border border-[var(--ft-border)] bg-[var(--ft-surface)] p-5 print-clean-card",
+        interactive && "ft-card-interactive",
         className
       )}
     >
@@ -165,11 +170,16 @@ export function Card({
 type BadgeTone = "neutral" | "income" | "expense" | "transfer" | "warning";
 
 const BADGE_STYLES: Record<BadgeTone, string> = {
-  neutral: "bg-surface-subtle text-ink-secondary border-border",
-  income: "bg-income-soft text-income-soft-ink border-income-soft-border",
-  expense: "bg-expense-soft text-expense-soft-ink border-expense-soft-border",
-  transfer: "bg-transfer-soft text-transfer-soft-ink border-transfer-soft-border",
-  warning: "bg-warning-soft text-warning-soft-ink border-warning-soft-border",
+  neutral:
+    "bg-[var(--ft-surface-elevated)] text-[var(--ft-ink-soft)] border-[var(--ft-border)]",
+  income:
+    "bg-[var(--ft-income-bg)] text-[var(--ft-income)] border-[var(--ft-income-border)]",
+  expense:
+    "bg-[var(--ft-expense-bg)] text-[var(--ft-expense)] border-[var(--ft-expense-border)]",
+  transfer:
+    "bg-[var(--ft-transfer-bg)] text-[var(--ft-transfer)] border-[var(--ft-transfer-border)]",
+  warning:
+    "bg-[var(--ft-warning-bg)] text-[var(--ft-warning)] border-[var(--ft-warning-border)]",
 };
 
 export function Badge({
@@ -184,7 +194,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium transition-transform duration-150 hover:scale-[1.03]",
         BADGE_STYLES[tone],
         className
       )}
@@ -228,7 +238,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -238,24 +248,24 @@ export function Modal({
     >
       <div
         className={cn(
-          "w-full rounded-xl border border-border bg-surface p-6 shadow-xl my-auto max-h-[90dvh] overflow-y-auto",
+          "w-full rounded-xl border border-[var(--ft-border-strong)] bg-[var(--ft-surface)] p-6 shadow-2xl my-auto max-h-[90dvh] overflow-y-auto",
           maxWidth
         )}
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-border">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--ft-border)]">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold text-ink">
+            <h2 id={titleId} className="text-lg font-semibold text-[var(--ft-ink)]">
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm text-ink-muted">{description}</p>
+              <p className="mt-1 text-sm text-[var(--ft-ink-muted)]">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
+            className="ft-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--ft-ink-muted)] hover:bg-[var(--ft-surface-elevated)] hover:text-[var(--ft-ink)] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -289,7 +299,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-ink-muted leading-relaxed">{description}</p>
+      <p className="text-sm text-[var(--ft-ink-muted)] leading-relaxed">{description}</p>
       <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
         <Button variant="outline" onClick={onClose} disabled={loading}>
           {cancelLabel}
@@ -318,14 +328,14 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border-strong bg-surface-raised px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--ft-border-strong)] bg-[var(--ft-surface-alt)] px-6 py-12 text-center">
       {icon && (
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-surface-subtle text-ink-muted">
+        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--ft-surface-elevated)] text-[var(--ft-transfer)]">
           {icon}
         </div>
       )}
-      <h3 className="text-base font-semibold text-ink">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-ink-muted">{description}</p>
+      <h3 className="text-base font-semibold text-[var(--ft-ink)]">{title}</h3>
+      <p className="mt-1 max-w-md text-sm text-[var(--ft-ink-muted)]">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -343,12 +353,12 @@ export function ErrorBanner({
   return (
     <div
       role="alert"
-      className="flex flex-col sm:flex-row sm:items-start gap-3 rounded-xl border border-expense-soft-border bg-expense-soft p-4 text-expense-soft-ink"
+      className="flex flex-col sm:flex-row sm:items-start gap-3 rounded-xl border border-[var(--ft-expense-border)] bg-[var(--ft-expense-bg)] p-4 text-[var(--ft-expense)]"
     >
       <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="flex-1 min-w-0">
         {title && <p className="text-sm font-semibold">{title}</p>}
-        <p className="text-sm leading-relaxed">{message}</p>
+        <p className="text-sm leading-relaxed break-words [overflow-wrap:anywhere]">{message}</p>
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -359,20 +369,20 @@ export function PageSkeleton({ label }: { label: string }) {
   return (
     <div className="space-y-6" role="status" aria-live="polite">
       <p className="sr-only">{label}</p>
-      <div className="h-8 w-52 rounded-lg bg-surface-subtle-hover animate-pulse" />
+      <div className="h-8 w-52 rounded-lg bg-[var(--ft-surface-elevated)] animate-pulse" />
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map((n) => (
           <div
             key={n}
-            className="h-28 rounded-xl border border-border bg-surface p-5 space-y-3"
+            className="h-28 rounded-xl border border-[var(--ft-border)] bg-[var(--ft-surface)] p-5 space-y-3"
           >
-            <div className="h-4 w-24 rounded bg-surface-subtle-hover animate-pulse" />
-            <div className="h-7 w-36 rounded bg-surface-subtle-hover animate-pulse" />
+            <div className="h-4 w-24 rounded bg-[var(--ft-surface-elevated)] animate-pulse" />
+            <div className="h-7 w-36 rounded bg-[var(--ft-surface-elevated)] animate-pulse" />
           </div>
         ))}
       </div>
-      <div className="h-72 rounded-xl border border-border bg-surface p-5">
-        <div className="h-full w-full rounded-lg bg-surface-subtle animate-pulse" />
+      <div className="h-72 rounded-xl border border-[var(--ft-border)] bg-[var(--ft-surface)] p-5">
+        <div className="h-full w-full rounded-lg bg-[var(--ft-surface-alt)] animate-pulse" />
       </div>
     </div>
   );
